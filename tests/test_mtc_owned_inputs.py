@@ -41,3 +41,7 @@ def test_acquisition_migrates_old_external_receipt(tmp_path,monkeypatch):
     source.unlink()
     assert Path(path).read_bytes()==b'pinned input'
     assert build.acquire_one(('key',spec,None,None))[1]==path
+
+    # A fresh input view reuses the owned cache with no donor or HF access.
+    _,fresh=build.acquire_one(('fresh-key',spec,None,None))
+    assert Path(fresh).read_bytes()==b'pinned input'

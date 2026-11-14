@@ -711,3 +711,73 @@ converted data or build receipts; the direct materialization test passed there.
 The shared v1, v1.5 and v1.8 slices are `8a9e030`, `e0f08d4` and `2891923`.
 Unrelated training/evaluation edits and their wiki entries remain outside these
 commits. No push or publication was performed.
+
+### Local cache independence correction (2026-11-14)
+
+The portable recipe proofs above did not establish local storage independence.
+The actual direct runs reused pinned, hash-verified HF payloads through symlinks
+into existing caches, including the HRM-Text independent rebuild directory.
+This supersedes any interpretation that those local build trees were already
+independent. The clean-export tests were CPU tests, not a complete network-only
+rebuild. Final token/epoch byte-identity proofs remain valid.
+
+Acquisition now copies or reflinks non-agreement inputs into a Mimir-owned
+content-addressed cache, verifies complete size/SHA256, and publishes atomically.
+Hard links are deliberately not used. Old external acquisition receipts no
+longer bypass this ownership check. DBC/Lex.dk remain explicitly external.
+The three recipes contain 38,158 HF input references to 27,551 unique payloads:
+542,319,257,731 bytes total. The running migration validates each copied payload
+and rewires active-build aliases only after the copies are complete. Historical
+receipts and prior cache-hint locations are retained as migration evidence.
+Cleanup of independent HRM-Text rebuild data is held until dependency inspection
+has completed; no old rebuild data has been deleted.
+
+Migration completion: all 27,551 unique HF payloads passed full size/SHA256
+checks in Mimir-owned storage. All 38,158 input references now resolve there.
+A complete audit of 119,296 links across the three active build trees found
+193 external links, all DBC/Lex.dk agreement inputs, zero other external links
+and zero scan errors. See `provenance/mtc-cache-independence.json`. Forty-seven
+focused CPU tests passed, including donor removal/mutation and owned-cache
+corruption. No final token or index arrays changed.
+
+The first alias migration skipped a pinned HF repository's `__pycache__`
+entry. The closure assertion caught this; the corrected scan includes that
+directory. This is one unused 12,787-byte Python bytecode payload in the GSM
+Symbolic snapshot. Its converter reads only Parquet. It remains in the frozen
+source inventory for this migration; future inventory minimization is separate
+from preserving the existing exact proof.
+
+Disk inventory before retirement (allocated bytes, without reflink sharing
+deduplication): HRM-Text independent rebuilds 19.395 TiB; Mimir staged MTC v1
+9.476 TiB; current direct v1 1.395 TiB, v1.5 2.622 TiB, v1.8 2.263 TiB; shared
+owned HF cache 0.493 TiB. HRM-Text outside the independent rebuild area: downloads
+0.951 TiB, converted/cleaned/filtered sources 4.233 TiB, tokenized directories
+8.224 TiB, sampled directories 24.292 TiB, other source/generation work 9.149
+TiB. The full snapshot is `builds/cache-independence/disk-inventory.json`. It
+excludes symlink targets and found no read errors; hardlinked file entries and
+reflink sharing mean these totals are not an exact reclaimable-space estimate.
+
+The user explicitly requested deletion of both large redundant areas. Verification
+records and run metadata are being archived outside those targets before removal.
+The additional 28 old conversion-benchmark links into HRM-Text rebuild downloads
+were independently hashed and repointed to matching payloads in the owned cache.
+
+Retirement completed: both `/work/dfm/HRM-Text/data/rebuild_hf_dfm` and
+`builds/MTCv1` are absent. Their 111,961 and 58,146 metadata records respectively
+were archived and independently read-back checked; all 15 matched independent
+DFM receipts were explicitly checked before deletion. The two archives occupy
+268,715,780 bytes under `builds/retired-rebuild-evidence/20261114/`. See
+`provenance/mtc-rebuild-cleanup.json` for archive hashes and the deletion record.
+
+Post-deletion checks passed for all 83 final NPY files (presence and pinned
+sizes), all 27,551 owned HF payloads and all 38,158 input views. Original
+whole-file final-array hash proofs remain retained; unchanged final arrays were
+not rehashed. The filesystem observed 31,690,959,237,120 additional free bytes
+(28.82 TiB), which is not exact per-directory attribution on a shared filesystem.
+The current direct builds and owned cache remain available. Fresh input views
+now preferentially reuse the owned cache without requiring the old donor or HF
+access; the focused cache tests passed after that refinement.
+
+Mimir OKF validation passes. HRM-Text's before/after validator output is identical:
+one pre-existing oversized scheduler-page error and 14 existing broken-link
+warnings, with no new validation findings from this cleanup.

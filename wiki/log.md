@@ -94,3 +94,5 @@ results and unrun GPU checks from current evidence.
 - 2026-11-14: MTC v1.8 matched all 12 epoch arrays; corrected the final backing's unsigned-versus-signed NPY header and started a serial full-file hash recheck. Six focused tests pass; final qualification remains pending. See [corpus rebuild](pages/training-corpus-rebuild.md).
 
 - 2026-11-14: All three direct MTC recipes verified: v1/DFM8 29 files, v1.5/DFM11 41, v1.8/DFM15 13. Completed v1.8 signed-header recovery and native-policy structural validation; prepared separate recipe/provenance commits with converted caches and build artifacts excluded. See [corpus rebuild](pages/training-corpus-rebuild.md).
+
+- 2026-11-14: Migrated 542 GB of HF inputs into verified Mimir-owned storage, then deleted both redundant rebuild trees after metadata archival. Post-deletion checks passed for 83 final arrays and 38,158 input views; approximately 28.8 TiB additional filesystem free space observed. See [corpus rebuild](pages/training-corpus-rebuild.md).

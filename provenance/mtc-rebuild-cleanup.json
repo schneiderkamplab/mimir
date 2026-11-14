@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "deleted": [
+    "HRM-Text/data/rebuild_hf_dfm",
+    "Mimir/builds/MTCv1"
+  ],
+  "retained_builds": [
+    "MTCv1-direct",
+    "MTCv1.5-direct",
+    "MTCv1.8-direct"
+  ],
+  "archives": [
+    {
+      "path": "builds/retired-rebuild-evidence/20261114/mimir-staged.tar.gz",
+      "sha256": "9d0e2d61019b03ebdec3449653ad9cf6d8152f8afa48ebd22033f4f00e07cbaf",
+      "bytes": 84624775,
+      "metadata_files": 58146,
+      "read_back_verified": true
+    },
+    {
+      "path": "builds/retired-rebuild-evidence/20261114/hrm-independent.tar.gz",
+      "sha256": "f58e44a67b862ff569b10399bd1dddfb8681868f66ca8cec8f2a3bfe543456c2",
+      "bytes": 184091005,
+      "metadata_files": 111961,
+      "read_back_verified": true
+    }
+  ],
+  "post_deletion": {
+    "status": "passed",
+    "remaining_final_npy_files": 83,
+    "owned_payloads": 27551,
+    "owned_input_views": 38158,
+    "checks": "Post-deletion presence, exact pinned sizes and input-view ownership; original whole-file hash proofs retained without rehashing unchanged final arrays"
+  },
+  "observed_filesystem_free_increase_bytes": 31690959237120,
+  "space_measurement_note": "Filesystem-wide observed change; concurrent writes and shared extents prevent exact attribution."
+}

@@ -108,7 +108,9 @@ def acquire_one(item):
     if receipt.exists() and destination.exists():
         saved=load(receipt)
         if saved['source']==source and saved['stamp']==stamp(destination) and (source['kind']=='agreement' or destination.resolve().is_relative_to(OWNED_INPUT_CACHE.resolve())):return key,str(destination)
+    owned_candidate=OWNED_INPUT_CACHE/source['sha256'][:2]/source['sha256']
     if source['kind']=='agreement':path=Path(agreement_root)/source['file']
+    elif owned_candidate.is_file():path=owned_candidate
     elif hint and Path(hint).is_file():path=Path(hint)
     else:
         from huggingface_hub import hf_hub_download
