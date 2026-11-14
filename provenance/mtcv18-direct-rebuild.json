@@ -1,0 +1,39 @@
+{
+  "base_policy": "verified Mimir MTC v1.5 cache; rebuild on cache miss",
+  "baseline": "cd2929e948249485ece5082ba4e709ce0fe9722138db18a59d467b9ca832de4d",
+  "input_policy": "pinned HF plus inherited DBC/Lex.dk",
+  "recovery": {
+    "backing_sha256": "b98883d307362c9a05e24fe31646052caaf937448ab85b7a45faaf03768fee63",
+    "change": "Final NPY dtype header corrected from <u4 to <i4; unchanged payload; full SHA256 matched; native reasoning metadata explicitly validated",
+    "original_signature": {
+      "base_receipt": "9fa98eb593a99d08884a7e7446a4b8456e1bf5c5d56a404172a8425e5ac886b7",
+      "manifest": "601fb57fc9a26f14cfe64ddacc88edd77ed7bfe123223c2313c35ea05fa27bbb",
+      "software": {
+        "build_mtc_v18_direct.py": "245f7ea25f148e29ffc91102c0a7108b30dde7d19870c5a138f6e54e40ce8402",
+        "mtc_v18_pipeline.py": "58e92e3444560a50d949eef0569ea9011f3d90f86b4d416f2906ffed1e7140e2",
+        "mtc_v18_workers.py": "313b46a5d8be606f18b16f32dda7a4b46e2c025cdd710561af42c092c384b9ee"
+      },
+      "tokenizer": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c"
+    }
+  },
+  "signature": {
+    "base_receipt": "9fa98eb593a99d08884a7e7446a4b8456e1bf5c5d56a404172a8425e5ac886b7",
+    "manifest": "601fb57fc9a26f14cfe64ddacc88edd77ed7bfe123223c2313c35ea05fa27bbb",
+    "software": {
+      "build_mtc_v18_direct.py": "a2299669ce09266998f06d362f7eb30fbebb0529a34168162f14a785c32b66db",
+      "mtc_v18_pipeline.py": "8db8d10033b0e9986d16b8b393e91cd850cbf40fcad72cefa832ef312af52fec",
+      "mtc_v18_workers.py": "313b46a5d8be606f18b16f32dda7a4b46e2c025cdd710561af42c092c384b9ee"
+    },
+    "tokenizer": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c"
+  },
+  "status": "matched",
+  "summary": {
+    "epochs": 3,
+    "max_seq_len": 4097,
+    "rows": 1220375153,
+    "tokens": 263803473872,
+    "total_length": 134359356757
+  },
+  "target": "MTCv1.8 = DFM15",
+  "verified_files": 13
+}

@@ -1,0 +1,1497 @@
+{
+  "mode": "native_thinking_and_direct_v2",
+  "parts": [
+    {
+      "counts": {
+        "converted": 14074,
+        "direct": 1827,
+        "quarantined": 21,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 19,
+        "stripped": 2,
+        "stripped_length": 1640,
+        "thinking": 13889
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00000-of-00043.parquet",
+      "new_tokens": 20112036,
+      "norwegian": false,
+      "offset": 23577885111,
+      "rows": 15737,
+      "tokens": 34842901
+    },
+    {
+      "counts": {
+        "converted": 14706,
+        "direct": 1233,
+        "quarantined": 19,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 17,
+        "repaired": 102,
+        "stripped": 1,
+        "stripped_length": 909,
+        "thinking": 14485
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00001-of-00043.parquet",
+      "new_tokens": 17193869,
+      "norwegian": false,
+      "offset": 23612728012,
+      "rows": 15737,
+      "tokens": 24973334
+    },
+    {
+      "counts": {
+        "converted": 14654,
+        "direct": 1287,
+        "quarantined": 20,
+        "reject:Complete final answer does not fit context; no truncation permitted": 8,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 12,
+        "repaired": 165,
+        "stripped": 4,
+        "stripped_length": 894,
+        "thinking": 14430
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00002-of-00043.parquet",
+      "new_tokens": 18085717,
+      "norwegian": false,
+      "offset": 23637701346,
+      "rows": 15737,
+      "tokens": 25306444
+    },
+    {
+      "counts": {
+        "converted": 13803,
+        "direct": 1995,
+        "quarantined": 26,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 24,
+        "repaired": 578,
+        "stripped_length": 1330,
+        "thinking": 13716
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00003-of-00043.parquet",
+      "new_tokens": 18198650,
+      "norwegian": false,
+      "offset": 23663007790,
+      "rows": 15737,
+      "tokens": 30418249
+    },
+    {
+      "counts": {
+        "converted": 11839,
+        "direct": 8490,
+        "quarantined": 15,
+        "reject:Complete final answer does not fit context; no truncation permitted": 12,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 3,
+        "repaired": 1566,
+        "stripped": 3,
+        "stripped_length": 2314,
+        "thinking": 7232
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00004-of-00043.parquet",
+      "new_tokens": 15675090,
+      "norwegian": false,
+      "offset": 23693426039,
+      "rows": 15737,
+      "tokens": 33665573
+    },
+    {
+      "counts": {
+        "converted": 14254,
+        "direct": 11858,
+        "quarantined": 18,
+        "reject:Complete final answer does not fit context; no truncation permitted": 16,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 2,
+        "stripped_length": 1465,
+        "thinking": 3861
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00005-of-00043.parquet",
+      "new_tokens": 13523100,
+      "norwegian": false,
+      "offset": 23727091612,
+      "rows": 15737,
+      "tokens": 25977437
+    },
+    {
+      "counts": {
+        "converted": 14011,
+        "direct": 11717,
+        "quarantined": 20,
+        "reject:Complete final answer does not fit context; no truncation permitted": 13,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 7,
+        "stripped": 4,
+        "stripped_length": 1702,
+        "thinking": 4000
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00006-of-00043.parquet",
+      "new_tokens": 14637683,
+      "norwegian": false,
+      "offset": 23753069049,
+      "rows": 15737,
+      "tokens": 27354186
+    },
+    {
+      "counts": {
+        "converted": 10595,
+        "direct": 6042,
+        "quarantined": 31,
+        "reject:Complete final answer does not fit context; no truncation permitted": 11,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 20,
+        "stripped": 1,
+        "stripped_length": 5110,
+        "thinking": 9664
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00007-of-00043.parquet",
+      "new_tokens": 22533911,
+      "norwegian": false,
+      "offset": 23780423235,
+      "rows": 15737,
+      "tokens": 62908911
+    },
+    {
+      "counts": {
+        "converted": 13533,
+        "direct": 11299,
+        "quarantined": 39,
+        "reject:Complete final answer does not fit context; no truncation permitted": 8,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 31,
+        "stripped": 1,
+        "stripped_length": 2164,
+        "thinking": 4399
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00008-of-00043.parquet",
+      "new_tokens": 15767232,
+      "norwegian": false,
+      "offset": 23843332146,
+      "rows": 15737,
+      "tokens": 32686203
+    },
+    {
+      "counts": {
+        "converted": 9799,
+        "direct": 5927,
+        "quarantined": 14,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 13,
+        "stripped_length": 5924,
+        "thinking": 9796
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00009-of-00043.parquet",
+      "new_tokens": 23110961,
+      "norwegian": false,
+      "offset": 23876018349,
+      "rows": 15737,
+      "tokens": 72793329
+    },
+    {
+      "counts": {
+        "converted": 10721,
+        "direct": 5015,
+        "quarantined": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 1,
+        "stripped_length": 5015,
+        "thinking": 10721
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00010-of-00043.parquet",
+      "new_tokens": 22504793,
+      "norwegian": false,
+      "offset": 23948811678,
+      "rows": 15737,
+      "tokens": 64745032
+    },
+    {
+      "counts": {
+        "converted": 14286,
+        "direct": 1511,
+        "quarantined": 18,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 16,
+        "stripped": 1,
+        "stripped_length": 1432,
+        "thinking": 14208
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00011-of-00043.parquet",
+      "new_tokens": 19982762,
+      "norwegian": false,
+      "offset": 24013556710,
+      "rows": 15737,
+      "tokens": 30847012
+    },
+    {
+      "counts": {
+        "converted": 14337,
+        "direct": 1690,
+        "quarantined": 31,
+        "reject:Complete final answer does not fit context; no truncation permitted": 4,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 27,
+        "stripped": 1,
+        "stripped_length": 1368,
+        "thinking": 14016
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00012-of-00043.parquet",
+      "new_tokens": 19918593,
+      "norwegian": false,
+      "offset": 24044403722,
+      "rows": 15737,
+      "tokens": 31319624
+    },
+    {
+      "counts": {
+        "converted": 14343,
+        "direct": 1546,
+        "quarantined": 19,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 17,
+        "stripped": 3,
+        "stripped_length": 1372,
+        "thinking": 14172
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00013-of-00043.parquet",
+      "new_tokens": 19359797,
+      "norwegian": false,
+      "offset": 24075723346,
+      "rows": 15737,
+      "tokens": 30179715
+    },
+    {
+      "counts": {
+        "converted": 14233,
+        "direct": 1997,
+        "quarantined": 25,
+        "reject:Complete final answer does not fit context; no truncation permitted": 6,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 19,
+        "stripped": 2,
+        "stripped_length": 1477,
+        "thinking": 13715
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00014-of-00043.parquet",
+      "new_tokens": 18762772,
+      "norwegian": false,
+      "offset": 24105903061,
+      "rows": 15737,
+      "tokens": 31222453
+    },
+    {
+      "counts": {
+        "converted": 14094,
+        "direct": 1760,
+        "quarantined": 14,
+        "reject:Complete final answer does not fit context; no truncation permitted": 5,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 9,
+        "stripped": 8,
+        "stripped_length": 1621,
+        "thinking": 13963
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00015-of-00043.parquet",
+      "new_tokens": 20555517,
+      "norwegian": false,
+      "offset": 24137125514,
+      "rows": 15737,
+      "tokens": 33100645
+    },
+    {
+      "counts": {
+        "converted": 14603,
+        "direct": 1304,
+        "quarantined": 20,
+        "reject:Complete final answer does not fit context; no truncation permitted": 5,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 15,
+        "stripped": 15,
+        "stripped_length": 1099,
+        "thinking": 14413
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00016-of-00043.parquet",
+      "new_tokens": 19674422,
+      "norwegian": false,
+      "offset": 24170226159,
+      "rows": 15737,
+      "tokens": 27963662
+    },
+    {
+      "counts": {
+        "converted": 15170,
+        "direct": 1181,
+        "quarantined": 11,
+        "reject:Complete final answer does not fit context; no truncation permitted": 4,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 7,
+        "stripped_length": 555,
+        "thinking": 14544
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00017-of-00043.parquet",
+      "new_tokens": 17534816,
+      "norwegian": false,
+      "offset": 24198189821,
+      "rows": 15736,
+      "tokens": 22108760
+    },
+    {
+      "counts": {
+        "converted": 14969,
+        "direct": 1043,
+        "quarantined": 15,
+        "reject:Complete final answer does not fit context; no truncation permitted": 5,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 10,
+        "stripped_length": 752,
+        "thinking": 14678
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00018-of-00043.parquet",
+      "new_tokens": 19802791,
+      "norwegian": false,
+      "offset": 24220298581,
+      "rows": 15736,
+      "tokens": 26214423
+    },
+    {
+      "counts": {
+        "converted": 14995,
+        "direct": 983,
+        "quarantined": 26,
+        "reject:Complete final answer does not fit context; no truncation permitted": 13,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 13,
+        "repaired": 1,
+        "stripped": 5,
+        "stripped_length": 709,
+        "thinking": 14727
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00019-of-00043.parquet",
+      "new_tokens": 18604975,
+      "norwegian": false,
+      "offset": 24246513004,
+      "rows": 15736,
+      "tokens": 25203827
+    },
+    {
+      "counts": {
+        "converted": 14947,
+        "direct": 1076,
+        "quarantined": 22,
+        "reject:Complete final answer does not fit context; no truncation permitted": 8,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 14,
+        "stripped": 11,
+        "stripped_length": 756,
+        "thinking": 14638
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00020-of-00043.parquet",
+      "new_tokens": 18321461,
+      "norwegian": false,
+      "offset": 24271716831,
+      "rows": 15736,
+      "tokens": 25064615
+    },
+    {
+      "counts": {
+        "converted": 6854,
+        "direct": 6776,
+        "quarantined": 7,
+        "reject:Complete final answer does not fit context; no truncation permitted": 4,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 3,
+        "repaired": 2226,
+        "stripped_length": 6649,
+        "thinking": 8953
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00021-of-00043.parquet",
+      "new_tokens": 22931665,
+      "norwegian": false,
+      "offset": 24296781446,
+      "rows": 15736,
+      "tokens": 88912726
+    },
+    {
+      "counts": {
+        "direct": 11344,
+        "quarantined": 6,
+        "reject:Complete final answer does not fit context; no truncation permitted": 6,
+        "repaired": 4386,
+        "stripped_length": 11344,
+        "thinking": 4386
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00022-of-00043.parquet",
+      "new_tokens": 25202245,
+      "norwegian": false,
+      "offset": 24385694172,
+      "rows": 15736,
+      "tokens": 138920885
+    },
+    {
+      "counts": {
+        "direct": 10160,
+        "quarantined": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 1,
+        "repaired": 5575,
+        "stripped_length": 10160,
+        "thinking": 5575
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00023-of-00043.parquet",
+      "new_tokens": 22077829,
+      "norwegian": false,
+      "offset": 24524615057,
+      "rows": 15736,
+      "tokens": 109355380
+    },
+    {
+      "counts": {
+        "direct": 10383,
+        "repaired": 5353,
+        "stripped_length": 10383,
+        "thinking": 5353
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00024-of-00043.parquet",
+      "new_tokens": 21495515,
+      "norwegian": false,
+      "offset": 24633970437,
+      "rows": 15736,
+      "tokens": 111259965
+    },
+    {
+      "counts": {
+        "direct": 10311,
+        "quarantined": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 1,
+        "repaired": 5424,
+        "stripped_length": 10311,
+        "thinking": 5424
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00025-of-00043.parquet",
+      "new_tokens": 21639805,
+      "norwegian": false,
+      "offset": 24745230402,
+      "rows": 15736,
+      "tokens": 112574226
+    },
+    {
+      "counts": {
+        "direct": 10277,
+        "repaired": 5459,
+        "stripped_length": 10277,
+        "thinking": 5459
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00026-of-00043.parquet",
+      "new_tokens": 21622294,
+      "norwegian": false,
+      "offset": 24857804628,
+      "rows": 15736,
+      "tokens": 111762222
+    },
+    {
+      "counts": {
+        "direct": 7501,
+        "repaired": 8235,
+        "stripped_length": 7501,
+        "thinking": 8235
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00027-of-00043.parquet",
+      "new_tokens": 24711112,
+      "norwegian": false,
+      "offset": 24969566850,
+      "rows": 15736,
+      "tokens": 87522987
+    },
+    {
+      "counts": {
+        "converted": 2594,
+        "direct": 7764,
+        "quarantined": 10,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 10,
+        "repaired": 5371,
+        "stripped_length": 7761,
+        "thinking": 7962
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00028-of-00043.parquet",
+      "new_tokens": 22857520,
+      "norwegian": false,
+      "offset": 25057089837,
+      "rows": 15736,
+      "tokens": 90289323
+    },
+    {
+      "counts": {
+        "converted": 8479,
+        "direct": 7253,
+        "quarantined": 14,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 14,
+        "stripped_length": 7243,
+        "thinking": 8469
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00029-of-00043.parquet",
+      "new_tokens": 25058763,
+      "norwegian": false,
+      "offset": 25147379160,
+      "rows": 15736,
+      "tokens": 78202700
+    },
+    {
+      "counts": {
+        "converted": 8463,
+        "direct": 7258,
+        "quarantined": 20,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 20,
+        "stripped_length": 7253,
+        "thinking": 8458
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00030-of-00043.parquet",
+      "new_tokens": 25265128,
+      "norwegian": false,
+      "offset": 25225581860,
+      "rows": 15736,
+      "tokens": 78307087
+    },
+    {
+      "counts": {
+        "converted": 8480,
+        "direct": 7247,
+        "quarantined": 15,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 15,
+        "stripped_length": 7241,
+        "thinking": 8474
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00031-of-00043.parquet",
+      "new_tokens": 25148968,
+      "norwegian": false,
+      "offset": 25303888947,
+      "rows": 15736,
+      "tokens": 77632464
+    },
+    {
+      "counts": {
+        "converted": 8564,
+        "direct": 7158,
+        "quarantined": 17,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 17,
+        "stripped_length": 7155,
+        "thinking": 8561
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00032-of-00043.parquet",
+      "new_tokens": 25401009,
+      "norwegian": false,
+      "offset": 25381521411,
+      "rows": 15736,
+      "tokens": 78107918
+    },
+    {
+      "counts": {
+        "converted": 8506,
+        "direct": 7216,
+        "quarantined": 21,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 20,
+        "stripped_length": 7209,
+        "thinking": 8499
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00033-of-00043.parquet",
+      "new_tokens": 25224335,
+      "norwegian": false,
+      "offset": 25459629329,
+      "rows": 15736,
+      "tokens": 77931012
+    },
+    {
+      "counts": {
+        "converted": 8386,
+        "direct": 7330,
+        "quarantined": 27,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 26,
+        "stripped_length": 7323,
+        "thinking": 8379
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00034-of-00043.parquet",
+      "new_tokens": 24872851,
+      "norwegian": false,
+      "offset": 25537560341,
+      "rows": 15736,
+      "tokens": 78763926
+    },
+    {
+      "counts": {
+        "converted": 8492,
+        "direct": 7237,
+        "quarantined": 16,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 16,
+        "stripped_length": 7228,
+        "thinking": 8483
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00035-of-00043.parquet",
+      "new_tokens": 25090478,
+      "norwegian": false,
+      "offset": 25616324267,
+      "rows": 15736,
+      "tokens": 78103727
+    },
+    {
+      "counts": {
+        "converted": 8491,
+        "direct": 7239,
+        "quarantined": 15,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 15,
+        "stripped_length": 7230,
+        "thinking": 8482
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00036-of-00043.parquet",
+      "new_tokens": 25081478,
+      "norwegian": false,
+      "offset": 25694427994,
+      "rows": 15736,
+      "tokens": 78028945
+    },
+    {
+      "counts": {
+        "converted": 8611,
+        "direct": 7109,
+        "quarantined": 21,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 21,
+        "stripped_length": 7104,
+        "thinking": 8606
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00037-of-00043.parquet",
+      "new_tokens": 25273212,
+      "norwegian": false,
+      "offset": 25772456939,
+      "rows": 15736,
+      "tokens": 77819499
+    },
+    {
+      "counts": {
+        "converted": 8551,
+        "direct": 7170,
+        "quarantined": 17,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 16,
+        "stripped_length": 7168,
+        "thinking": 8549
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00038-of-00043.parquet",
+      "new_tokens": 25241862,
+      "norwegian": false,
+      "offset": 25850276438,
+      "rows": 15736,
+      "tokens": 77532935
+    },
+    {
+      "counts": {
+        "converted": 8553,
+        "direct": 7174,
+        "quarantined": 15,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 15,
+        "stripped_length": 7168,
+        "thinking": 8547
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00039-of-00043.parquet",
+      "new_tokens": 25048380,
+      "norwegian": false,
+      "offset": 25927809373,
+      "rows": 15736,
+      "tokens": 77686949
+    },
+    {
+      "counts": {
+        "converted": 8450,
+        "direct": 7268,
+        "quarantined": 22,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 22,
+        "stripped_length": 7264,
+        "thinking": 8446
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00040-of-00043.parquet",
+      "new_tokens": 25096812,
+      "norwegian": false,
+      "offset": 26005496322,
+      "rows": 15736,
+      "tokens": 78379376
+    },
+    {
+      "counts": {
+        "converted": 8413,
+        "direct": 7310,
+        "quarantined": 19,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 19,
+        "stripped_length": 7304,
+        "thinking": 8407
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00041-of-00043.parquet",
+      "new_tokens": 24993596,
+      "norwegian": false,
+      "offset": 26083875698,
+      "rows": 15736,
+      "tokens": 78195661
+    },
+    {
+      "counts": {
+        "converted": 8463,
+        "direct": 7272,
+        "quarantined": 7,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 6,
+        "stripped_length": 7266,
+        "thinking": 8457
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek__train-00042-of-00043.parquet",
+      "new_tokens": 25093416,
+      "norwegian": false,
+      "offset": 26162071359,
+      "rows": 15736,
+      "tokens": 77739693
+    },
+    {
+      "counts": {
+        "converted": 126,
+        "direct": 150,
+        "quarantined": 2,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 2,
+        "repaired": 22,
+        "stripped_length": 150,
+        "thinking": 148
+      },
+      "name": "allenai_big_reasoning_traces__DeepSeek_debug__train-00000-of-00001.parquet",
+      "new_tokens": 448154,
+      "norwegian": false,
+      "offset": 26239811052,
+      "rows": 300,
+      "tokens": 1770633
+    },
+    {
+      "counts": {
+        "converted": 46041,
+        "direct": 3788,
+        "stripped_length": 3788,
+        "thinking": 46041
+      },
+      "name": "allenai_open_math_2_50k_r1__data__train-00000-of-00001.parquet",
+      "new_tokens": 58154859,
+      "norwegian": false,
+      "offset": 27571409963,
+      "rows": 49829,
+      "tokens": 79899750
+    },
+    {
+      "counts": {
+        "converted": 21292,
+        "direct": 7862,
+        "quarantined": 268,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:Missing opening tag without explicit final-answer boundary": 22,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 245,
+        "repaired": 18000,
+        "repaired_answer_block": 48,
+        "stripped": 3,
+        "stripped_length": 7859,
+        "thinking": 39340
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00000-of-00006.parquet",
+      "new_tokens": 71129178,
+      "norwegian": false,
+      "offset": 33652892600,
+      "rows": 47470,
+      "tokens": 113820793
+    },
+    {
+      "counts": {
+        "converted": 21365,
+        "direct": 7836,
+        "quarantined": 264,
+        "reject:Complete final answer does not fit context; no truncation permitted": 2,
+        "reject:Missing opening tag without explicit final-answer boundary": 11,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 251,
+        "repaired": 17950,
+        "repaired_answer_block": 55,
+        "stripped": 3,
+        "stripped_length": 7833,
+        "thinking": 39370
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00001-of-00006.parquet",
+      "new_tokens": 71095485,
+      "norwegian": false,
+      "offset": 33766713393,
+      "rows": 47470,
+      "tokens": 113463486
+    },
+    {
+      "counts": {
+        "converted": 21394,
+        "direct": 7722,
+        "quarantined": 275,
+        "reject:Missing opening tag without explicit final-answer boundary": 20,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 255,
+        "repaired": 18018,
+        "repaired_answer_block": 61,
+        "stripped": 2,
+        "stripped_length": 7720,
+        "thinking": 39473
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00002-of-00006.parquet",
+      "new_tokens": 71440277,
+      "norwegian": false,
+      "offset": 33880176879,
+      "rows": 47470,
+      "tokens": 113338433
+    },
+    {
+      "counts": {
+        "converted": 21448,
+        "direct": 7647,
+        "quarantined": 255,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:Missing opening tag without explicit final-answer boundary": 15,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 239,
+        "repaired": 18055,
+        "repaired_answer_block": 65,
+        "stripped": 7,
+        "stripped_length": 7640,
+        "thinking": 39568
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00003-of-00006.parquet",
+      "new_tokens": 71439642,
+      "norwegian": false,
+      "offset": 33993515312,
+      "rows": 47470,
+      "tokens": 112951370
+    },
+    {
+      "counts": {
+        "converted": 21432,
+        "direct": 7786,
+        "quarantined": 282,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:Missing opening tag without explicit final-answer boundary": 22,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 259,
+        "repaired": 17913,
+        "repaired_answer_block": 57,
+        "stripped": 8,
+        "stripped_length": 7778,
+        "thinking": 39402
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00004-of-00006.parquet",
+      "new_tokens": 71197822,
+      "norwegian": false,
+      "offset": 34106466682,
+      "rows": 47470,
+      "tokens": 113461482
+    },
+    {
+      "counts": {
+        "converted": 10409,
+        "direct": 8127,
+        "quarantined": 264,
+        "reject:Complete final answer does not fit context; no truncation permitted": 12,
+        "reject:Missing opening tag without explicit final-answer boundary": 54,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 198,
+        "repaired": 28613,
+        "repaired_answer_block": 57,
+        "stripped": 2,
+        "stripped_length": 8125,
+        "thinking": 39079
+      },
+      "name": "allenai_verifiable_reasoning_gpt41__data__train-00005-of-00006.parquet",
+      "new_tokens": 66109229,
+      "norwegian": false,
+      "offset": 34219928164,
+      "rows": 47470,
+      "tokens": 109741982
+    },
+    {
+      "counts": {
+        "converted": 59368,
+        "direct": 5190,
+        "quarantined": 5316,
+        "reject:Missing opening tag without explicit final-answer boundary": 33,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 5283,
+        "repaired": 2110,
+        "repaired_answer_block": 25690,
+        "stripped": 63,
+        "thinking": 85055,
+        "unchanged": 3014
+      },
+      "name": "allenai_verifiable_reasoning_o4mini__data__train-00000-of-00002.parquet",
+      "new_tokens": 41648810,
+      "norwegian": false,
+      "offset": 34329670146,
+      "rows": 95561,
+      "tokens": 43839027
+    },
+    {
+      "counts": {
+        "converted": 61180,
+        "direct": 4077,
+        "quarantined": 7430,
+        "reject:Complete final answer does not fit context; no truncation permitted": 16,
+        "reject:Missing opening tag without explicit final-answer boundary": 52,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 7362,
+        "repaired": 1504,
+        "repaired_answer_block": 21982,
+        "stripped": 73,
+        "thinking": 83164,
+        "unchanged": 2502
+      },
+      "name": "allenai_verifiable_reasoning_o4mini__data__train-00001-of-00002.parquet",
+      "new_tokens": 41669254,
+      "norwegian": false,
+      "offset": 34373509173,
+      "rows": 94671,
+      "tokens": 44939162
+    },
+    {
+      "counts": {
+        "converted": 167380,
+        "direct": 28395,
+        "quarantined": 6880,
+        "reject:Complete final answer does not fit context; no truncation permitted": 11,
+        "reject:No unique terminal action JSON after reasoning": 6869,
+        "repaired_terminal_json": 349,
+        "repaired_terminal_json_prefix": 27559,
+        "stripped_length": 79,
+        "thinking": 167408,
+        "unchanged": 436
+      },
+      "name": "nemotron_terminal_corpus_native__dataset_adapters__code.parquet",
+      "new_tokens": 596939371,
+      "norwegian": false,
+      "offset": 183107279011,
+      "rows": 202683,
+      "tokens": 650261501
+    },
+    {
+      "counts": {
+        "converted": 882585,
+        "direct": 124146,
+        "quarantined": 35714,
+        "reject:Complete final answer does not fit context; no truncation permitted": 76,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 7,
+        "reject:No unique terminal action JSON after reasoning": 35631,
+        "repaired_terminal_json": 1000,
+        "repaired_terminal_json_prefix": 121613,
+        "stripped_length": 200,
+        "thinking": 882814,
+        "unchanged": 1562
+      },
+      "name": "nemotron_terminal_corpus_native__dataset_adapters__math.parquet",
+      "new_tokens": 2740474386,
+      "norwegian": false,
+      "offset": 183757540512,
+      "rows": 1042674,
+      "tokens": 3131289911
+    },
+    {
+      "counts": {
+        "converted": 302085,
+        "direct": 5823,
+        "quarantined": 4404,
+        "reject:Complete final answer does not fit context; no truncation permitted": 10,
+        "reject:No unambiguous complete final answer / quoted or embedded legacy markup": 6,
+        "reject:No unique terminal action JSON after reasoning": 4388,
+        "repaired_terminal_json": 46,
+        "repaired_terminal_json_prefix": 5544,
+        "stripped_length": 170,
+        "thinking": 302093,
+        "unchanged": 71
+      },
+      "name": "nemotron_terminal_corpus_native__dataset_adapters__swe.parquet",
+      "new_tokens": 932488672,
+      "norwegian": false,
+      "offset": 186888830423,
+      "rows": 312320,
+      "tokens": 989740812
+    },
+    {
+      "counts": {
+        "converted": 28567,
+        "direct": 1820,
+        "quarantined": 399,
+        "reject:No unique terminal action JSON after reasoning": 399,
+        "repaired_terminal_json": 257,
+        "repaired_terminal_json_prefix": 1549,
+        "stripped_length": 15,
+        "thinking": 28571,
+        "unchanged": 3
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__data_processing__data_filtered.parquet",
+      "new_tokens": 89568142,
+      "norwegian": false,
+      "offset": 187878571235,
+      "rows": 30790,
+      "tokens": 93897915
+    },
+    {
+      "counts": {
+        "converted": 42263,
+        "direct": 1393,
+        "quarantined": 780,
+        "reject:No unique terminal action JSON after reasoning": 780,
+        "repaired_terminal_json": 240,
+        "repaired_terminal_json_prefix": 1133,
+        "stripped_length": 10,
+        "thinking": 42263,
+        "unchanged": 10
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__data_querying__data_filtered.parquet",
+      "new_tokens": 130363510,
+      "norwegian": false,
+      "offset": 187972469150,
+      "rows": 44436,
+      "tokens": 140404151
+    },
+    {
+      "counts": {
+        "converted": 32146,
+        "direct": 1492,
+        "quarantined": 330,
+        "reject:No unique terminal action JSON after reasoning": 330,
+        "repaired_terminal_json": 336,
+        "repaired_terminal_json_prefix": 1148,
+        "stripped_length": 9,
+        "thinking": 32149,
+        "unchanged": 2
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__data_science__data_filtered.parquet",
+      "new_tokens": 100262855,
+      "norwegian": false,
+      "offset": 188112873301,
+      "rows": 33971,
+      "tokens": 104291747
+    },
+    {
+      "counts": {
+        "converted": 33295,
+        "direct": 2402,
+        "quarantined": 1217,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unique terminal action JSON after reasoning": 1216,
+        "repaired_terminal_json": 323,
+        "repaired_terminal_json_prefix": 2051,
+        "stripped_length": 8,
+        "thinking": 33298,
+        "unchanged": 23
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__debugging__data_filtered.parquet",
+      "new_tokens": 101140161,
+      "norwegian": false,
+      "offset": 188217165048,
+      "rows": 36917,
+      "tokens": 111332210
+    },
+    {
+      "counts": {
+        "converted": 32142,
+        "direct": 1252,
+        "quarantined": 150,
+        "reject:No unique terminal action JSON after reasoning": 150,
+        "repaired_terminal_json": 45,
+        "repaired_terminal_json_prefix": 643,
+        "stripped_length": 8,
+        "thinking": 32142,
+        "unchanged": 556
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__dependency_management__data_filtered.parquet",
+      "new_tokens": 97594979,
+      "norwegian": false,
+      "offset": 188328497258,
+      "rows": 33544,
+      "tokens": 102953858
+    },
+    {
+      "counts": {
+        "converted": 29055,
+        "direct": 2164,
+        "quarantined": 718,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unique terminal action JSON after reasoning": 717,
+        "repaired_terminal_json": 321,
+        "repaired_terminal_json_prefix": 1831,
+        "stripped_length": 16,
+        "thinking": 29059
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__file_operations__data_filtered.parquet",
+      "new_tokens": 91472236,
+      "norwegian": false,
+      "offset": 188431451116,
+      "rows": 31941,
+      "tokens": 98070431
+    },
+    {
+      "counts": {
+        "converted": 27706,
+        "direct": 2856,
+        "quarantined": 506,
+        "reject:No unique terminal action JSON after reasoning": 506,
+        "repaired_terminal_json": 213,
+        "repaired_terminal_json_prefix": 2628,
+        "stripped_length": 13,
+        "thinking": 27708,
+        "unchanged": 4
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__scientific_computing__data_filtered.parquet",
+      "new_tokens": 89529560,
+      "norwegian": false,
+      "offset": 188529521547,
+      "rows": 31070,
+      "tokens": 94874934
+    },
+    {
+      "counts": {
+        "converted": 22370,
+        "direct": 1395,
+        "quarantined": 688,
+        "reject:No unique terminal action JSON after reasoning": 688,
+        "repaired_terminal_json": 276,
+        "repaired_terminal_json_prefix": 1100,
+        "stripped_length": 14,
+        "thinking": 22376,
+        "unchanged": 11
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__security__data_filtered.parquet",
+      "new_tokens": 69526564,
+      "norwegian": false,
+      "offset": 188624396481,
+      "rows": 24459,
+      "tokens": 73881260
+    },
+    {
+      "counts": {
+        "converted": 33470,
+        "direct": 2145,
+        "quarantined": 994,
+        "reject:No unique terminal action JSON after reasoning": 994,
+        "repaired_terminal_json": 416,
+        "repaired_terminal_json_prefix": 1712,
+        "stripped_length": 11,
+        "thinking": 33471,
+        "unchanged": 7
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__easy__software_engineering__data_filtered.parquet",
+      "new_tokens": 105304345,
+      "norwegian": false,
+      "offset": 188698277741,
+      "rows": 36610,
+      "tokens": 113426804
+    },
+    {
+      "counts": {
+        "converted": 7754,
+        "direct": 119,
+        "quarantined": 29,
+        "reject:No unique terminal action JSON after reasoning": 29,
+        "repaired_terminal_json": 23,
+        "repaired_terminal_json_prefix": 89,
+        "stripped_length": 6,
+        "thinking": 7754,
+        "unchanged": 1
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__data_processing__data_filtered.parquet",
+      "new_tokens": 22414370,
+      "norwegian": false,
+      "offset": 188811704545,
+      "rows": 7902,
+      "tokens": 22737672
+    },
+    {
+      "counts": {
+        "converted": 24162,
+        "direct": 494,
+        "quarantined": 142,
+        "reject:Complete final answer does not fit context; no truncation permitted": 1,
+        "reject:No unique terminal action JSON after reasoning": 141,
+        "repaired_terminal_json": 80,
+        "repaired_terminal_json_prefix": 385,
+        "stripped_length": 16,
+        "thinking": 24162,
+        "unchanged": 13
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__data_querying__data_filtered.parquet",
+      "new_tokens": 76034705,
+      "norwegian": false,
+      "offset": 188834442217,
+      "rows": 24798,
+      "tokens": 78125087
+    },
+    {
+      "counts": {
+        "converted": 41859,
+        "direct": 924,
+        "quarantined": 237,
+        "reject:No unique terminal action JSON after reasoning": 237,
+        "repaired_terminal_json": 331,
+        "repaired_terminal_json_prefix": 566,
+        "stripped_length": 15,
+        "thinking": 41861,
+        "unchanged": 14
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__data_science__data_filtered.parquet",
+      "new_tokens": 124086398,
+      "norwegian": false,
+      "offset": 188912567304,
+      "rows": 43022,
+      "tokens": 127407544
+    },
+    {
+      "counts": {
+        "converted": 63419,
+        "direct": 3615,
+        "quarantined": 443,
+        "reject:Complete final answer does not fit context; no truncation permitted": 3,
+        "reject:No unique terminal action JSON after reasoning": 440,
+        "repaired_terminal_json": 197,
+        "repaired_terminal_json_prefix": 3255,
+        "stripped_length": 44,
+        "thinking": 63422,
+        "unchanged": 122
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__debugging__data_filtered.parquet",
+      "new_tokens": 200199682,
+      "norwegian": false,
+      "offset": 189039974848,
+      "rows": 67480,
+      "tokens": 205175403
+    },
+    {
+      "counts": {
+        "converted": 34322,
+        "direct": 1181,
+        "quarantined": 170,
+        "reject:No unique terminal action JSON after reasoning": 170,
+        "repaired_terminal_json": 84,
+        "repaired_terminal_json_prefix": 820,
+        "stripped_length": 8,
+        "thinking": 34322,
+        "unchanged": 269
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__dependency_management__data_filtered.parquet",
+      "new_tokens": 107854423,
+      "norwegian": false,
+      "offset": 189245150251,
+      "rows": 35673,
+      "tokens": 112659793
+    },
+    {
+      "counts": {
+        "converted": 51913,
+        "direct": 1732,
+        "quarantined": 448,
+        "reject:No unique terminal action JSON after reasoning": 448,
+        "repaired_terminal_json": 522,
+        "repaired_terminal_json_prefix": 1159,
+        "stripped_length": 34,
+        "thinking": 51916,
+        "unchanged": 20
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__file_operations__data_filtered.parquet",
+      "new_tokens": 164227657,
+      "norwegian": false,
+      "offset": 189357810044,
+      "rows": 54096,
+      "tokens": 169941109
+    },
+    {
+      "counts": {
+        "converted": 1488,
+        "direct": 34,
+        "quarantined": 10,
+        "reject:No unique terminal action JSON after reasoning": 10,
+        "repaired_terminal_json": 17,
+        "repaired_terminal_json_prefix": 17,
+        "thinking": 1488
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__model_training__data_filtered.parquet",
+      "new_tokens": 4665877,
+      "norwegian": false,
+      "offset": 189527751153,
+      "rows": 1532,
+      "tokens": 4819977
+    },
+    {
+      "counts": {
+        "converted": 43928,
+        "direct": 1501,
+        "quarantined": 288,
+        "reject:No unique terminal action JSON after reasoning": 288,
+        "repaired_terminal_json": 178,
+        "repaired_terminal_json_prefix": 1250,
+        "stripped_length": 28,
+        "thinking": 43929,
+        "unchanged": 46
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__scientific_computing__data_filtered.parquet",
+      "new_tokens": 130298792,
+      "norwegian": false,
+      "offset": 189532571130,
+      "rows": 45718,
+      "tokens": 133599368
+    },
+    {
+      "counts": {
+        "converted": 52269,
+        "direct": 1285,
+        "quarantined": 257,
+        "reject:No unique terminal action JSON after reasoning": 257,
+        "repaired_terminal_json": 97,
+        "repaired_terminal_json_prefix": 1023,
+        "stripped_length": 33,
+        "thinking": 52271,
+        "unchanged": 134
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__security__data_filtered.parquet",
+      "new_tokens": 152423315,
+      "norwegian": false,
+      "offset": 189666170498,
+      "rows": 53813,
+      "tokens": 157114337
+    },
+    {
+      "counts": {
+        "converted": 39846,
+        "direct": 1319,
+        "quarantined": 403,
+        "reject:No unique terminal action JSON after reasoning": 403,
+        "repaired_terminal_json": 174,
+        "repaired_terminal_json_prefix": 1027,
+        "stripped_length": 29,
+        "thinking": 39846,
+        "unchanged": 89
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__software_engineering__data_filtered.parquet",
+      "new_tokens": 121698397,
+      "norwegian": false,
+      "offset": 189823284835,
+      "rows": 41568,
+      "tokens": 125025003
+    },
+    {
+      "counts": {
+        "converted": 33692,
+        "direct": 1100,
+        "quarantined": 210,
+        "reject:No unique terminal action JSON after reasoning": 210,
+        "repaired_terminal_json": 60,
+        "repaired_terminal_json_prefix": 940,
+        "stripped_length": 17,
+        "thinking": 33694,
+        "unchanged": 85
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__medium__system_administration__data_filtered.parquet",
+      "new_tokens": 107460836,
+      "norwegian": false,
+      "offset": 189948309838,
+      "rows": 35004,
+      "tokens": 109826309
+    },
+    {
+      "counts": {
+        "converted": 2419,
+        "direct": 74,
+        "quarantined": 18,
+        "reject:No unique terminal action JSON after reasoning": 18,
+        "repaired_terminal_json": 19,
+        "repaired_terminal_json_prefix": 54,
+        "stripped_length": 1,
+        "thinking": 2419
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__data_processing__data_filtered.parquet",
+      "new_tokens": 7121345,
+      "norwegian": false,
+      "offset": 190058136147,
+      "rows": 2511,
+      "tokens": 7262186
+    },
+    {
+      "counts": {
+        "converted": 3020,
+        "direct": 69,
+        "quarantined": 13,
+        "reject:No unique terminal action JSON after reasoning": 13,
+        "repaired_terminal_json": 15,
+        "repaired_terminal_json_prefix": 48,
+        "stripped_length": 2,
+        "thinking": 3020,
+        "unchanged": 4
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__data_science__data_filtered.parquet",
+      "new_tokens": 8958794,
+      "norwegian": false,
+      "offset": 190065398333,
+      "rows": 3102,
+      "tokens": 9165589
+    },
+    {
+      "counts": {
+        "converted": 4881,
+        "direct": 189,
+        "quarantined": 36,
+        "reject:No unique terminal action JSON after reasoning": 36,
+        "repaired_terminal_json": 7,
+        "repaired_terminal_json_prefix": 131,
+        "stripped_length": 1,
+        "thinking": 4881,
+        "unchanged": 50
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__debugging__data_filtered.parquet",
+      "new_tokens": 14884948,
+      "norwegian": false,
+      "offset": 190074563922,
+      "rows": 5106,
+      "tokens": 15352629
+    },
+    {
+      "counts": {
+        "converted": 3956,
+        "direct": 131,
+        "quarantined": 45,
+        "reject:No unique terminal action JSON after reasoning": 45,
+        "repaired_terminal_json": 10,
+        "repaired_terminal_json_prefix": 113,
+        "stripped_length": 1,
+        "thinking": 3956,
+        "unchanged": 7
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__file_operations__data_filtered.parquet",
+      "new_tokens": 12405771,
+      "norwegian": false,
+      "offset": 190089916551,
+      "rows": 4132,
+      "tokens": 12942230
+    },
+    {
+      "counts": {
+        "converted": 2510,
+        "direct": 71,
+        "quarantined": 11,
+        "reject:No unique terminal action JSON after reasoning": 11,
+        "repaired_terminal_json": 1,
+        "repaired_terminal_json_prefix": 68,
+        "thinking": 2510,
+        "unchanged": 2
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__scientific_computing__data_filtered.parquet",
+      "new_tokens": 7070721,
+      "norwegian": false,
+      "offset": 190102858781,
+      "rows": 2592,
+      "tokens": 7239469
+    },
+    {
+      "counts": {
+        "converted": 5015,
+        "direct": 224,
+        "quarantined": 85,
+        "reject:No unique terminal action JSON after reasoning": 85,
+        "repaired_terminal_json": 9,
+        "repaired_terminal_json_prefix": 206,
+        "thinking": 5015,
+        "unchanged": 9
+      },
+      "name": "nemotron_terminal_corpus_native__synthetic_tasks__skill_based__mixed__security__data_filtered.parquet",
+      "new_tokens": 15410034,
+      "norwegian": false,
+      "offset": 190110098250,
+      "rows": 5324,
+      "tokens": 16137309
+    },
+    {
+      "counts": {
+        "direct": 468,
+        "unchanged": 468
+      },
+      "name": "dfm12-norwegian-magpie-qwen3-bokmaal__train-00000.jsonl.gz",
+      "new_tokens": 307291,
+      "norwegian": true,
+      "offset": 233430458453,
+      "rows": 468,
+      "tokens": 307495
+    }
+  ]
+}

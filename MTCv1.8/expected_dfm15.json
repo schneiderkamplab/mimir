@@ -1,0 +1,84 @@
+{
+  "files": {
+    "epoch_0/inst_len.npy": {
+      "sha256": "11470da3566eeb5b2f1c12162ae5b8cba69e00d511860ebc5b43d3b9c3d61144",
+      "size": 3254334712
+    },
+    "epoch_0/inst_start.npy": {
+      "sha256": "6c3f6a094ab22570fef86a8ac1df22e394ec55f3df709a60f549fde51875cccc",
+      "size": 3254334712
+    },
+    "epoch_0/resp_len.npy": {
+      "sha256": "09c0ad5baada4cbb53524223873ad40f8ccc7a8e45cd88d40497cdc92cd554d1",
+      "size": 3254334712
+    },
+    "epoch_0/resp_start.npy": {
+      "sha256": "d7653b83d155ad163716c21556339c06f9f84af511f060a772960fac873db00f",
+      "size": 3254334712
+    },
+    "epoch_1/inst_len.npy": {
+      "sha256": "d83d87f43fc524bd3523bcde761665e1c4baaf6af11fd6dece9461f6449c8b44",
+      "size": 3254333528
+    },
+    "epoch_1/inst_start.npy": {
+      "sha256": "d48710d298b93510c4ac8e85a154f66cbbf600288791bef18f5360fd4f56d5f1",
+      "size": 3254333528
+    },
+    "epoch_1/resp_len.npy": {
+      "sha256": "4e20d15b580d90b319d8eb942af60b87080f25d0832c81cbe75df89b23993df3",
+      "size": 3254333528
+    },
+    "epoch_1/resp_start.npy": {
+      "sha256": "d83f1c488a869138d683fe1d8a78118f7dc3a6fd18635bb087d58295d0641b1f",
+      "size": 3254333528
+    },
+    "epoch_2/inst_len.npy": {
+      "sha256": "4c4b7c28a442229351e34c513201f0762641cd6a8d4628f3e48dc469674bc3b0",
+      "size": 3254333368
+    },
+    "epoch_2/inst_start.npy": {
+      "sha256": "83c84c62198ed383c1c698fbc9f1098681596f5f1f8abbad50ba32b0a0a2dc86",
+      "size": 3254333368
+    },
+    "epoch_2/resp_len.npy": {
+      "sha256": "55c45fc9bcea8b1fb23d6e0910291bdb0cd39a15738026d3015fa1129771339b",
+      "size": 3254333368
+    },
+    "epoch_2/resp_start.npy": {
+      "sha256": "ecb6ee84775e85debfda3097d7a5a6b4dead8777d9bb0ac62190b7c05856119d",
+      "size": 3254333368
+    },
+    "tokens.npy": {
+      "sha256": "b98883d307362c9a05e24fe31646052caaf937448ab85b7a45faaf03768fee63",
+      "size": 1055213895616
+    }
+  },
+  "metadata": {
+    "max_seq_len": 4097,
+    "reasoning_policy": {
+      "mode": "per_example_native_thinking_or_direct",
+      "receipt": "provenance/mtcv18-repairs.json",
+      "scope": "listed repaired sources; inherited rows unchanged"
+    },
+    "tokenizer_info": {
+      "chat_template_path": "MTCv1.8/code/native-template.jinja",
+      "enable_thinking": false,
+      "template_mode": "jinja_chat_template",
+      "vocab_size": 262144
+    },
+    "total_length": 134359356757,
+    "vocab_size": null
+  },
+  "reference_verification": {
+    "config_sha256": "7c6745e837a4cf8222bb1de5498ec3631955637bea7b53274d55fe0b2a395281",
+    "input_policy": "HF-only plus lexdk/DBC",
+    "predecessor": {
+      "config_sha256": "0f19fc47602c4ec9b0bf03f33a438ba31216fed672a2f976f780ad2aa8c08c60",
+      "receipt_sha256": "9ceba231528e13c003ebcc88188a663ba170d0822b0000e3af6e564b1b76da73",
+      "sampled": "/work/dfm/HRM-Text/data/rebuild_hf_dfm/serial-queue/dfm14/sampled"
+    },
+    "status": "matched",
+    "verified_files": 13,
+    "version": 15
+  }
+}
