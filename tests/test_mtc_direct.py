@@ -79,12 +79,19 @@ def test_projected_apertus_shards_do_not_restore_dropped_tools(tmp_path):
 
 def test_acquisition_verifies_cached_raw_inputs_and_detects_mutation(tmp_path,monkeypatch):
     monkeypatch.setattr(direct,'WORK',tmp_path/'build')
+    from mtc_owned_inputs import own_input
+    cache=tmp_path/'owned'
+    monkeypatch.setattr(direct,'OWNED_INPUT_CACHE',cache)
+    monkeypatch.setattr(direct,'own_input',lambda p,s:own_input(p,s,cache))
     raw=tmp_path/'raw.jsonl';raw.write_bytes(b'payload')
     source=dict(kind='hf',repo='test/source',revision='a'*40,file='data/train.jsonl',size=7,sha256=workers.digest(raw))
     key,path=direct.acquire_one(('key',source,str(raw),None))
     assert Path(path).read_bytes()==b'payload'
     raw.write_bytes(b'changed')
-    with pytest.raises(ValueError,match='Pinned input mismatch'):
+    assert direct.acquire_one(('key',source,str(raw),None))[1]==path
+    assert Path(path).read_bytes()==b'payload'
+    Path(path).resolve().write_bytes(b'corrupt')
+    with pytest.raises(ValueError,match='Owned cache digest mismatch'):
         direct.acquire_one(('key',source,str(raw),None))
 
 

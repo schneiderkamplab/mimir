@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "hf_input_references": 38158,
+  "unique_hf_payloads": 27551,
+  "hf_payload_bytes": 542319257731,
+  "symlinks_audited": 119296,
+  "external_links": 193,
+  "external_policy": "DBC/Lex.dk agreements only",
+  "cache": "builds/hf-input-cache",
+  "copy_policy": "copy-on-write reflink where supported, otherwise independent copy; no hard links",
+  "verification": "Full size/SHA256 check of each owned payload; input ownership and complete active-build symlink audit",
+  "final_token_arrays": "unchanged",
+  "scope": [
+    "MTCv1-direct",
+    "MTCv1.5-direct",
+    "MTCv1.8-direct"
+  ],
+  "source_manifests": {
+    "MTCv1": "e215062cb270de432a18e5656441cfdcf662ee6d4a97fc57be54ded7b299a229",
+    "MTCv1.5": "7a5a88e372dd9cb99b829842224d77698637011cd6524fb35b4be57a511455f0",
+    "MTCv1.8": "601fb57fc9a26f14cfe64ddacc88edd77ed7bfe123223c2313c35ea05fa27bbb"
+  }
+}

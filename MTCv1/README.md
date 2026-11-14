@@ -22,3 +22,10 @@ materialization tests require that optional historical converted cache.
 `provenance/mtcv1-direct-rebuild.json` records the exact 29-file proof. Receipts
 retain the software hashes actually used; later setup-only packaging changes do
 not rewrite that history. Comparisons remain serial. No BPE arrays are built.
+
+HF inputs are copied or reflinked into `builds/hf-input-cache/`, addressed by
+SHA256 and shared by the three direct recipes. Each copy is checked against the
+frozen size and full hash before publication. Input views may symlink into that
+owned cache; they never retain links to the donor download location. Agreement
+inputs remain explicitly external. The combined frozen HF payload inventory is
+542,319,257,731 bytes (27,551 unique payloads).

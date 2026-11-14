@@ -19,6 +19,7 @@ REPO=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(REPO/'tools'))
 sys.path.insert(0,str(REPO))
 import build_mtc_v1 as legacy
+from mtc_owned_inputs import own_input, CACHE as OWNED_INPUT_CACHE
 from mtc_direct_workers import write_json,digest,module,initialize,tokenize,join_task
 
 VENDOR=REPO/'MTCv1'
@@ -91,7 +92,7 @@ def setup(args,manifest):
     template.write_bytes(subprocess.check_output(['git','show',manifest['template_revision']+':chat_templates/gemma4_native_chat.jinja'],cwd=RUNTIME/'data_io'))
     prefix=code/'prefix.yaml';prefix.write_bytes(subprocess.check_output(['git','show',manifest['template_revision']+':prefix_config_dfm8.yaml'],cwd=RUNTIME/'data_io'))
     if digest(prefix)!=manifest['prefix_sha256']:raise ValueError('Sampling policy changed')
-    software={str(p.relative_to(REPO)):digest(p) for p in (Path(__file__),REPO/'tools/mtc_direct_workers.py')}
+    software={str(p.relative_to(REPO)):digest(p) for p in (Path(__file__),REPO/'tools/mtc_direct_workers.py',REPO/'tools/mtc_owned_inputs.py')}
     signature=dict(manifest=digest(MANIFEST),vendor_manifest=digest(VENDOR/'vendor_manifest.json'),
                    software=software,tokenizer=digest(token),template=digest(template))
     run_receipt=WORK/'run.json'
@@ -106,13 +107,15 @@ def acquire_one(item):
     destination=WORK/'inputs'/key/source['file']
     if receipt.exists() and destination.exists():
         saved=load(receipt)
-        if saved['source']==source and saved['stamp']==stamp(destination):return key,str(destination)
+        if saved['source']==source and saved['stamp']==stamp(destination) and (source['kind']=='agreement' or destination.resolve().is_relative_to(OWNED_INPUT_CACHE.resolve())):return key,str(destination)
     if source['kind']=='agreement':path=Path(agreement_root)/source['file']
     elif hint and Path(hint).is_file():path=Path(hint)
     else:
         from huggingface_hub import hf_hub_download
         path=Path(hf_hub_download(source['repo'],source['file'],repo_type='dataset',revision=source['revision']))
-    if path.stat().st_size!=source['size'] or digest(path)!=source['sha256']:raise ValueError(f'Pinned input mismatch: {key}')
+    if source['kind']=='agreement':
+        if path.stat().st_size!=source['size'] or digest(path)!=source['sha256']:raise ValueError(f'Pinned input mismatch: {key}')
+    else:path=own_input(path,source)
     destination.parent.mkdir(parents=True,exist_ok=True)
     if destination.is_symlink():destination.unlink()
     if not destination.exists():destination.symlink_to(path.resolve())
