@@ -1,0 +1,44 @@
+{
+  "bpe": {
+    "compatibility_patch": {
+      "decoder": {
+        "add_prefix_space": false,
+        "trim_offsets": false,
+        "type": "ByteLevel",
+        "use_regex": false
+      },
+      "model": {
+        "continuing_subword_prefix": null,
+        "end_of_word_suffix": null
+      },
+      "pre_tokenizer": {
+        "pretokenizers": [
+          {
+            "behavior": "Isolated",
+            "invert": false,
+            "pattern": {
+              "Regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+"
+            },
+            "type": "Split"
+          },
+          {
+            "add_prefix_space": false,
+            "trim_offsets": false,
+            "type": "ByteLevel",
+            "use_regex": false
+          }
+        ],
+        "type": "Sequence"
+      }
+    },
+    "repo": "sapientinc/HRM-Text-1B",
+    "revision": "22097cbcecdd1301afe30a19a3ee61b96a9863e5",
+    "semantic_sha256": "82b47ed9eda9f836188d710535dadd47be8416d7699c2db46b8e3caff873578c",
+    "sha256": "ba520107dc9b27d25643e8f43fc1d9921038c86d3ada9dcaabf18526c5836d50"
+  },
+  "gemma4": {
+    "repo": "google/gemma-4-31B-it",
+    "revision": "3548789868c5356dbf307c98e6f609007b82b3eb",
+    "semantic_sha256": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c"
+  }
+}

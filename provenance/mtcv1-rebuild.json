@@ -1,0 +1,106 @@
+{
+  "built": 1794526717.5698004,
+  "corpus": "MTCv1",
+  "driver_revision": "7931310080b44411fd56b941aa29cd74d09b9251",
+  "generation_receipts": {
+    "1": {
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "all token and epoch-index values; metadata",
+      "status": "matched",
+      "verified_files": 17,
+      "version": 1
+    },
+    "2": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 17,
+      "version": 2
+    },
+    "3": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 17,
+      "version": 3
+    },
+    "4": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 21,
+      "version": 4
+    },
+    "5": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 21,
+      "version": 5
+    },
+    "6": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 21,
+      "version": 6
+    },
+    "7": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 25,
+      "version": 7
+    },
+    "8": {
+      "evidence": "reference comparison",
+      "input_policy": "HF-only plus lexdk/DBC",
+      "scope": "exact token and epoch-index file bytes; portable metadata",
+      "status": "matched",
+      "verified_files": 29,
+      "version": 8
+    }
+  },
+  "mapping": "MTCv1 = full DFM8; Mimir v1 = DFM8 XL EMA step_1650000",
+  "materialize": {
+    "agreements": {
+      "dbc": true,
+      "lexdk": true
+    },
+    "created": 1793722296.0185015,
+    "data_io_revision": "0483afe9776c6b318a0005580cff4495578a2d67",
+    "hrm_revision": "cd88c93830c9ff965c520621afb8993b8ee79ac5",
+    "vendor_manifest_sha256": "22015a6c96e4e4f14dabfec1e028818acda5ac7f84a2122ec38d88719a9a0957"
+  },
+  "pipeline_revisions": {
+    "data_io": "0483afe9776c6b318a0005580cff4495578a2d67",
+    "hrm": "cd88c93830c9ff965c520621afb8993b8ee79ac5"
+  },
+  "summary": {
+    "epochs": 7,
+    "max_seq_len": 4097,
+    "rows": 1528197237,
+    "tokens": 139426979015,
+    "total_length": 70479433697
+  },
+  "tokenizers": {
+    "bpe": {
+      "repo": "sapientinc/HRM-Text-1B",
+      "revision": "22097cbcecdd1301afe30a19a3ee61b96a9863e5",
+      "semantic_sha256": "82b47ed9eda9f836188d710535dadd47be8416d7699c2db46b8e3caff873578c",
+      "sha256": "ed1416d4413447b330ce6c60e39914aa17e29577082f633297db7c5a309251aa",
+      "source_sha256": "ba520107dc9b27d25643e8f43fc1d9921038c86d3ada9dcaabf18526c5836d50"
+    },
+    "gemma4": {
+      "semantic_sha256": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c",
+      "sha256": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c"
+    }
+  },
+  "vendor_manifest_sha256": "a75d3e833afbd14d849bbbbcc5f93e9c2cbebbed646116d4b206a8d0382fa54c"
+}

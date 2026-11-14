@@ -1,0 +1,230 @@
+{
+  "derivation": {
+    "source": "${MTC_ROOT}/data/rebuild_hf_dfm/later-acquisition/manifest.json",
+    "source_sha256": "8fba90f6c57d069938b2dd2782fd4af18e5c45c774e78753960bd0de33e9b8ce"
+  },
+  "pins": [
+    {
+      "allow_patterns": null,
+      "repo": "Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "Team-ACE/ToolACE",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "allenai/Dolci-Instruct-SFT-Tool-Use",
+      "revision": "dc042846f0f2de0f15eedae3d6ced04223ed47eb"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "allenai/Dolci-Instruct-SFT-Tool-Use-SA",
+      "revision": "21456eced24a739c062e9a117ebdc6c3c05da448"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "allenai/RLVR-GSM",
+      "revision": "b14884519de816306cf8ce7fc74547284b9ac548"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "allenai/RLVR-MATH",
+      "revision": "bd2a93551b503a395fadd1a740d957559cfe6f3c"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "danish-foundation-models/ai_arena_udtraek",
+      "revision": "e6c37a5c563e8fd0b984ef819ac2e6580c8fd161"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "danish-foundation-models/dfm-dyna-instruct",
+      "revision": "bf1024f4f5b5c42586961a53946fbc5f2cc1eb80"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "danish-foundation-models/kaenguruen",
+      "revision": "a4792f1a05857388966a6a2b25ba15eacfb53410"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "giannor/dala_tv2r_it",
+      "revision": "9976093cd4a6d6ee126d6389a267019e361a841c"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "giannor/gec_dala_tv2r_it",
+      "revision": "308570cc643b1d4d2ab9ba2771a0093764838003"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "glaiveai/glaive-function-calling-v2",
+      "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "kobprof/skolegpt-instruct",
+      "revision": "c6152f131033494a9e6ef044ff5626900296ab4c"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/autodata-da-sft",
+      "revision": "183229c6e16a4b37170aa559f536711ae5e794a3"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/da-instruct-dynaword",
+      "revision": "bdfc95667a5c58c12636861b12ae4ad48faae5cb"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/da-instruct-dynaword-contemporary",
+      "revision": "fcc75774b6f176e4bf31c67b1feb41bb32b4227e"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/da-instruct-dynaword-contemporary-hq",
+      "revision": "706dec01d01a7f512655613347dc3eae37693b67"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/da-instruct-dynaword-hq",
+      "revision": "7705efc2a45af8d2e5351ed3ce3e9c9d5f236180"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/danish-qa",
+      "revision": "b88ee0934df79a0c9b9cd71c819a19eae591fbea"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "oliverkinch/danish-summarization",
+      "revision": "1464784a58c059b27261f273833df6b113ab8d4a"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-openhermes-da",
+      "revision": "a9458057e49c84561b5c75495a3d0400614df1ba"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-openhermes-en",
+      "revision": "157a1488d453aef9e827bddabc77d78c0bfd57ef"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-code-debugging",
+      "revision": "87e99f9815c1c4b484fecb4485a24e5c18277b1b"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-constrained-format-following",
+      "revision": "61850112550ef6631d04f89eb575b7bddc80cbd2"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-danish-summarization-rewrite-controls",
+      "revision": "3b528aa7510d3a7a5fea22a2b33e89b1a1a0d09c"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-multiturn-danish-english-chat",
+      "revision": "e345d051a5d8714975de3bb19b137e357d76d92c"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-native-tool-calling",
+      "revision": "3c2d177835beb79749a45143fd250fcedad5a6c9"
+    },
+    {
+      "allow_patterns": null,
+      "repo": "schneiderkamplab/dfm8-synthetic-strict-math-answer-contract",
+      "revision": "14ff86ffae606f6dee4e959d0a4fe2c5a3b5c1bd"
+    }
+  ],
+  "snapshots": [
+    {
+      "friendly": "ai_arena_udtraek",
+      "repo": "danish-foundation-models/ai_arena_udtraek"
+    },
+    {
+      "friendly": "allenai_rlvr_gsm",
+      "repo": "allenai/RLVR-GSM"
+    },
+    {
+      "friendly": "allenai_rlvr_math",
+      "repo": "allenai/RLVR-MATH"
+    },
+    {
+      "friendly": "dfm_dyna_instruct",
+      "repo": "danish-foundation-models/dfm-dyna-instruct"
+    },
+    {
+      "friendly": "dolci_instruct_sft_tool_use",
+      "repo": "allenai/Dolci-Instruct-SFT-Tool-Use"
+    },
+    {
+      "friendly": "dolci_instruct_sft_tool_use_sa",
+      "repo": "allenai/Dolci-Instruct-SFT-Tool-Use-SA"
+    },
+    {
+      "friendly": "giannor_dala_tv2r_it",
+      "repo": "giannor/dala_tv2r_it"
+    },
+    {
+      "friendly": "giannor_gec_dala_tv2r_it",
+      "repo": "giannor/gec_dala_tv2r_it"
+    },
+    {
+      "friendly": "glaive_function_calling_v2",
+      "repo": "glaiveai/glaive-function-calling-v2"
+    },
+    {
+      "friendly": "kaenguruen",
+      "repo": "danish-foundation-models/kaenguruen"
+    },
+    {
+      "friendly": "kobprof_skolegpt_instruct",
+      "repo": "kobprof/skolegpt-instruct"
+    },
+    {
+      "friendly": "oliverkinch_autodata_da_sft",
+      "repo": "oliverkinch/autodata-da-sft"
+    },
+    {
+      "friendly": "oliverkinch_da_instruct_dynaword",
+      "repo": "oliverkinch/da-instruct-dynaword"
+    },
+    {
+      "friendly": "oliverkinch_da_instruct_dynaword_contemporary",
+      "repo": "oliverkinch/da-instruct-dynaword-contemporary"
+    },
+    {
+      "friendly": "oliverkinch_da_instruct_dynaword_contemporary_hq",
+      "repo": "oliverkinch/da-instruct-dynaword-contemporary-hq"
+    },
+    {
+      "friendly": "oliverkinch_da_instruct_dynaword_hq",
+      "repo": "oliverkinch/da-instruct-dynaword-hq"
+    },
+    {
+      "friendly": "oliverkinch_danish_qa",
+      "repo": "oliverkinch/danish-qa"
+    },
+    {
+      "friendly": "oliverkinch_danish_summarization",
+      "repo": "oliverkinch/danish-summarization"
+    },
+    {
+      "friendly": "toolace",
+      "repo": "Team-ACE/ToolACE"
+    },
+    {
+      "friendly": "xlam_function_calling_60k",
+      "repo": "Salesforce/xlam-function-calling-60k"
+    }
+  ]
+}

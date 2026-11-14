@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "files": {
+    "tokens.npy": {
+      "size": 732207107696,
+      "sha256": "87f07312d6937258ca5c01a9198836ec1cd4e80b2bfe69a846b4235611eac8d2"
+    },
+    "epoch_0/inst_start.npy": {
+      "size": 624869448,
+      "sha256": "248dfdae7ef66c1bec7b74732b8fd22c3efd9ec1b7acc6450690f5dcdd8a7721"
+    },
+    "epoch_0/inst_len.npy": {
+      "size": 624869448,
+      "sha256": "cda8adc7a7607942e7de8408645854b2c522d79bc96dc8eb919a6a9becc4dad0"
+    },
+    "epoch_0/resp_start.npy": {
+      "size": 624869448,
+      "sha256": "d82b9ecd3264f1b0846ca9d3a1baf4f82bc7c8b8b9276a0940cecaff904c2ec0"
+    },
+    "epoch_0/resp_len.npy": {
+      "size": 624869448,
+      "sha256": "495795048332974dad951ef20f68b8906bf100a0043cc4106e017e4b9060e466"
+    },
+    "epoch_1/inst_start.npy": {
+      "size": 624869448,
+      "sha256": "f30fa13e3b8ed28d9eaaa9bb1bdf0e8f234de5f55628d8ae3101e1666511f79c"
+    },
+    "epoch_1/inst_len.npy": {
+      "size": 624869448,
+      "sha256": "2ffe3ea2b8b585490822e82aa045fd3092747d9a3a3fbc1d349084c5691f0805"
+    },
+    "epoch_1/resp_start.npy": {
+      "size": 624869448,
+      "sha256": "6a8255c9564a135c8a55f1e82bd2189d10402cf07b53c7c5e9a27e239e35e353"
+    },
+    "epoch_1/resp_len.npy": {
+      "size": 624869448,
+      "sha256": "1c5eac9f31a6e858c106a5c7c1d906488129d0ab910591a952ecfc9692c4944a"
+    },
+    "epoch_2/inst_start.npy": {
+      "size": 624869448,
+      "sha256": "bbe9a01682f98c1e399eeb0d6b0c7bbf2fab1b303bd3c844799738d0c551b5d6"
+    },
+    "epoch_2/inst_len.npy": {
+      "size": 624869448,
+      "sha256": "adf57c05d2323ce453361b9c162159b3ad509d16d52ffe3dadbfbb949084b856"
+    },
+    "epoch_2/resp_start.npy": {
+      "size": 624869448,
+      "sha256": "cf118d4c36815fb99d0aeca77db28186020a66aab7e3113c64885025573c43f9"
+    },
+    "epoch_2/resp_len.npy": {
+      "size": 624869448,
+      "sha256": "ded6119d96d2a1915357a8cb6b0da81576d469a71f1b05e02fffa919abb19e4a"
+    },
+    "epoch_3/inst_start.npy": {
+      "size": 624869448,
+      "sha256": "9a17426b0d23e0927daa0bbd5a30274dd8187e5a83cafbb35940e7d1601f14ad"
+    },
+    "epoch_3/inst_len.npy": {
+      "size": 624869448,
+      "sha256": "448f2931ff98849cf4b2dc05565b96dcdf4fe7d5ddadcdebd68fbeba22ee7bca"
+    },
+    "epoch_3/resp_start.npy": {
+      "size": 624869448,
+      "sha256": "11d9532ff5ed9367dadcf9dcbe3fa75899aa8c33d3160bf09eecb5ea301c06d0"
+    },
+    "epoch_3/resp_len.npy": {
+      "size": 624869448,
+      "sha256": "ad183c8ebf405ff23d53d5629194aa636da60b26839f2404bb63f1003d0ba14c"
+    }
+  },
+  "metadata": {
+    "tokenizer_info": {
+      "boq": "<|im_start|>",
+      "eoq": "<|im_end|>",
+      "eoa": "<|box_end|>",
+      "condition_mapping": {
+        "cot": "<|object_ref_end|>",
+        "noisy": "<|quad_start|>",
+        "synth": "<|quad_end|>",
+        "direct": "<|object_ref_start|>"
+      },
+      "vocab_size": 65536
+    },
+    "vocab_size": null,
+    "max_seq_len": 4097,
+    "total_length": 42317252803
+  },
+  "policy": "exact file bytes; metadata excludes tokenizer execution paths"
+}

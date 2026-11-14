@@ -10,3 +10,8 @@ checkpoints/
 .runtime/
 
 .runtime*.log
+
+# Reconstructed corpora, execution logs and converted source caches
+/builds/
+/logs/
+/MTCv1/data/

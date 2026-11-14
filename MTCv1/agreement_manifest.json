@@ -1,0 +1,108 @@
+{
+  "sources": {
+    "dbc": {
+      "dbc-abstracts_0001.jsonl.gz": {
+        "sha256": "a741b76935edb9d7b57c2a6b3baa42d031be7a6b078371790d9e2baada99aad3",
+        "size": 109477600
+      },
+      "dbc-abstracts_0002.jsonl.gz": {
+        "sha256": "1b5c702f9a88bad9906bcd70878a5beaf12d23f979fe3bf4eb87f86c2d3e6d14",
+        "size": 103538018
+      },
+      "dbc-abstracts_0003.jsonl.gz": {
+        "sha256": "eb698622b25756920a5b8b5d61d8213ca33c5ad71d846c943edb545a74f65801",
+        "size": 102303135
+      },
+      "dbc-abstracts_0004.jsonl.gz": {
+        "sha256": "a55e61aab0b1e61302385c246873ca2e49939bbd0cfa7251d54aa54154ba8003",
+        "size": 103842537
+      },
+      "dbc-abstracts_0005.jsonl.gz": {
+        "sha256": "2bca40c95ec377af4820bcc85c45d5dae98f56f68be5e0b2177dcb720e3fca1e",
+        "size": 97585506
+      },
+      "dbc-abstracts_0006.jsonl.gz": {
+        "sha256": "5a1855f7bb90aa4a978dd5ed9a8048da9fb20319eef7400bcf7307cc13a8a842",
+        "size": 69357724
+      },
+      "dbc-abstracts_0007.jsonl.gz": {
+        "sha256": "18db46b24b00dd2704c66304bbc837b23fa2d0859c03ae44e8b89b3c44a2ef5c",
+        "size": 116483343
+      },
+      "dbc-abstracts_0008.jsonl.gz": {
+        "sha256": "b667f2822aedd6d41f571869edcdfcd49240c253aaa375b71c27697bc8108ebc",
+        "size": 103724574
+      },
+      "dbc-abstracts_0009.jsonl.gz": {
+        "sha256": "4d155f81a429950ad37a2b96a60d28282e6f6f8a06718fe2ac5c00f08f3a68c7",
+        "size": 107457219
+      },
+      "dbc-abstracts_0010.jsonl.gz": {
+        "sha256": "a9271133edd736de5c414bdf01f5d8381919351b475c3aed2e72ae12cfdf18bc",
+        "size": 108560896
+      },
+      "dbc-abstracts_0011.jsonl.gz": {
+        "sha256": "029f4c05ef04c1637cec3e5e2a25219b936c5b6e167075c127551bc461bdfb16",
+        "size": 108086185
+      },
+      "dbc-abstracts_0012.jsonl.gz": {
+        "sha256": "dcf154eb6ee477b8881921de87b9373e288fcd245778d99b43fa55e4316ad095",
+        "size": 108148312
+      },
+      "dbc-abstracts_0013.jsonl.gz": {
+        "sha256": "cd68cfd7813c92c5a222049dcd12ee450a8f9ffe7b13493cdf2e6cd86382748e",
+        "size": 108469088
+      },
+      "dbc-abstracts_0014.jsonl.gz": {
+        "sha256": "0d00c3a963267cc6633c184fb59d7421e6f684180593b7f4f8ac495c6b872d2d",
+        "size": 107881652
+      },
+      "dbc-abstracts_0015.jsonl.gz": {
+        "sha256": "935d298e0039a01ce62e19407e332f73f6bd322c1c38829eff1ccb0df578b86f",
+        "size": 109784456
+      },
+      "dbc-abstracts_0016.jsonl.gz": {
+        "sha256": "1f75f7a716a71b047a5832b3ac066b9fe859b063d828a50d31a007371bbbcaa9",
+        "size": 108256403
+      },
+      "dbc-abstracts_0017.jsonl.gz": {
+        "sha256": "ecef7815fe6f13421356f308a2d7c2a2931e7762ccd084f4c720f294b5576f31",
+        "size": 109453486
+      },
+      "dbc-abstracts_0018.jsonl.gz": {
+        "sha256": "064c40b388dbccde7689916060d08e3b8405dcb5228a535207683c77720dafa3",
+        "size": 108343128
+      },
+      "dbc-abstracts_0019.jsonl.gz": {
+        "sha256": "8065591c39d04a4f0e18b528c7be56277ebee98316c73315ef06a12170fa1e41",
+        "size": 103998700
+      },
+      "dbc-abstracts_0020.jsonl.gz": {
+        "sha256": "1edbffd19b24d256c81fea983b4911833d64afa5eef6bc26057f08129a823e18",
+        "size": 104699483
+      },
+      "dbc-abstracts_0021.jsonl.gz": {
+        "sha256": "9bf32b58e58f0a230b35c5d117b63613b8d3b98e73d6510cdea0445f75135418",
+        "size": 90450016
+      },
+      "dbc-faktalink.jsonl.gz": {
+        "sha256": "19bf7af3648123d3d2369678beed19db190e339bd4504807f8343b44a0eec277",
+        "size": 2398753
+      },
+      "dbc-farfatterweb.jsonl.gz": {
+        "sha256": "5d0d98aad7a9d3b8469927470b86d7156cfabc42f50be17d3d405e18e9cdcaaa",
+        "size": 2030071
+      },
+      "dbc-reviews.jsonl.gz": {
+        "sha256": "8aea29dcd4d2fc80d6d6742aa377276dbb94d58a1bbaab34ceb83d7f16ecdfd3",
+        "size": 73295355
+      }
+    },
+    "lexdk": {
+      "lexdk_articles.jsonl.gz": {
+        "sha256": "2188a725c317ec84b416752c3adfbcbc69a12a46588a885565ddb65592988a96",
+        "size": 72987327
+      }
+    }
+  }
+}

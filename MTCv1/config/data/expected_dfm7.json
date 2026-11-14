@@ -1,0 +1,117 @@
+{
+  "version": 7,
+  "files": {
+    "tokens.npy": {
+      "size": 545963051228,
+      "sha256": "c7a3dbee0f48179ee373110369b6a2ba86212325c7fa662bb986ed427cf93e97"
+    },
+    "epoch_0/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "01619c1a2b2f3955cfcabd1c10d31eab4be8adff152ff85007f01624376f765d"
+    },
+    "epoch_0/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "c96e467ddf4c233ffbb88a4d1cc94aef1463150f4457f69bd0b5f0432dae48d9"
+    },
+    "epoch_0/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "08586ddfa31d50add52fde6aab464bff17b164ea147aa1430a1c33e46e533d2c"
+    },
+    "epoch_0/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "1df7e5338f689a61bd9dfe5df27e93919bea4f60a60080539dd70aa4ed309639"
+    },
+    "epoch_1/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "4163f8fb7f96c367de3d6b5238102427f729294da15babec000b1f7933529f2e"
+    },
+    "epoch_1/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "d61341a937304fd06876d7208f445fbe73b3e2a829b121f4cc4564899f64a14b"
+    },
+    "epoch_1/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "3a6d8166ea7bea41404f352adfc1026b29d41db6dac14fa0e7f0601eb083a70f"
+    },
+    "epoch_1/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "140267dc99ad590d020887ea2f242282964c9ae1025ed93a709cb5af9895cd2f"
+    },
+    "epoch_2/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "6480bb094a65f8ce3d80c41d36ba9abf83cd461bc9713906c745746f76af7a36"
+    },
+    "epoch_2/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "0a3a485bd4187ee933ce78605de2f3217af8db2cb579c1753cdba96345a87dfe"
+    },
+    "epoch_2/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "50ef28ff96c8e8430b2cefc3258885d934ad3795c77e1171e2df81be4eaece76"
+    },
+    "epoch_2/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "f34520636260bc08c11dac04a53fa247e5cbe236e0f730758018da7599dfcece"
+    },
+    "epoch_3/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "95d5754ebce508b9ce3e23ad85305480927ad7f1faed63d887eb23036f44451b"
+    },
+    "epoch_3/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "ca4317e46d70709b74cd4f08291859190562b896fee342b26ad0369f7eb75343"
+    },
+    "epoch_3/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "67c53164c1f51797372cc47dda1e554537c8fb8138ebcd16a06cfd2e8abe8edc"
+    },
+    "epoch_3/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "f6b92c666f76d8d1753a603df9493815663558ddd1ee0687649536ec8da93d30"
+    },
+    "epoch_4/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "60076134577f133464914cd695e9d5d6477e9ce911eca0703a3453cde8057814"
+    },
+    "epoch_4/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "3f077b6103602edb8d7e2d4cfe8bc050bab4006715188afe23dcffb54b1f9bae"
+    },
+    "epoch_4/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "959c1cbdeced1894346891af19efe848ef3a2d57e95da7504a9c48a3befede4f"
+    },
+    "epoch_4/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "d155f9ddb8f32c07cec711f80a5df070e5ca808d0185611560f957f0112f3df9"
+    },
+    "epoch_5/inst_start.npy": {
+      "size": 1655766224,
+      "sha256": "16b44a30eef5b325ef7a4b42a04b774b3d558eb0fe03733ac2397c8a946f07ee"
+    },
+    "epoch_5/inst_len.npy": {
+      "size": 1655766224,
+      "sha256": "c42ca2b4997ba3355555ec6702e38342561089449f9f9a14601227704933e0a8"
+    },
+    "epoch_5/resp_start.npy": {
+      "size": 1655766224,
+      "sha256": "f8daca6976b0bb14f9e86221c48716202719e0dc85f2faf2c5e36657cc1227ad"
+    },
+    "epoch_5/resp_len.npy": {
+      "size": 1655766224,
+      "sha256": "4b02c0382cfbe6aa002193b1b627ac3f9405c1b18682c392979cdbba13be152c"
+    }
+  },
+  "metadata": {
+    "tokenizer_info": {
+      "chat_template_path": "data_io/chat_templates/gemma4_native_chat.jinja",
+      "enable_thinking": false,
+      "template_mode": "jinja_chat_template",
+      "vocab_size": 262144
+    },
+    "vocab_size": null,
+    "max_seq_len": 4097,
+    "total_length": 66657268330
+  },
+  "policy": "exact file bytes; metadata excludes tokenizer execution paths"
+}

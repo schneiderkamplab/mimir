@@ -1,0 +1,27 @@
+{
+  "evidence": "frozen full-file SHA256 baseline",
+  "input_policy": "pinned HF inputs plus DBC/Lex.dk; no historical token arrays",
+  "signature": {
+    "manifest": "e215062cb270de432a18e5656441cfdcf662ee6d4a97fc57be54ded7b299a229",
+    "software": {
+      "tools/build_mtc_v1_direct.py": "0758c6bb919f4985d4b982a1786cc338193daaaedc383f56b90a109119693a57",
+      "tools/mtc_direct_workers.py": "fa4e473730cbea6b8f70d71c64b9e54319d141603e4dbaddc7d36a5ceacfc8aa"
+    },
+    "template": "33204f1acb5bd0002713e16a593847f24ceeafe711ed88bda2a352dc996a3373",
+    "tokenizer": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c",
+    "vendor_manifest": "f8451842b1beb84be3c233e5c0629931856f9d874894de5a974588155c22805c"
+  },
+  "sources": 10615,
+  "status": "matched",
+  "summary": {
+    "epochs": 7,
+    "max_seq_len": 4097,
+    "rows": 1528197237,
+    "tokens": 139426979015,
+    "total_length": 70479433697
+  },
+  "target": "MTCv1 = DFM8",
+  "tasks": 10720,
+  "verified_files": 29,
+  "workers": 128
+}
