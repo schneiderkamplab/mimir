@@ -1,0 +1,186 @@
+{
+  "files": {
+    "epoch_0/inst_len.npy": {
+      "sha256": "55cb7b06a513d230a323406a0d8ae345d6f3a9b94bc341f85df70f3b8ff28fa4",
+      "size": 1884165816
+    },
+    "epoch_0/inst_start.npy": {
+      "sha256": "26bade197d107259ef0a2365ec47139eb1c5fccabfba5f045aa073aec417586a",
+      "size": 1884165816
+    },
+    "epoch_0/resp_len.npy": {
+      "sha256": "c6f6615dc6bd4660f5a73f795263d5486258b1c3b53ca49a3299e43abb21cfb8",
+      "size": 1884165816
+    },
+    "epoch_0/resp_start.npy": {
+      "sha256": "c1705789733cdaa7d0bfa4750aa43e1fa7af9a09e1e5b64e2b006e9d1b034b50",
+      "size": 1884165816
+    },
+    "epoch_1/inst_len.npy": {
+      "sha256": "36b269143771a93308049b6eaa18400e0b2b49e6f19325eeea122a1e3fbd2969",
+      "size": 1884165816
+    },
+    "epoch_1/inst_start.npy": {
+      "sha256": "200700672aaeb44094e79150927b13889cb35c1d75258d21406e9d4b8e72a2c0",
+      "size": 1884165816
+    },
+    "epoch_1/resp_len.npy": {
+      "sha256": "ba4fbc7bae862b29fc8a72e236161cee8d426409097bc674b64a9d6e86fd0a40",
+      "size": 1884165816
+    },
+    "epoch_1/resp_start.npy": {
+      "sha256": "98f067f483c2a17eb92fa83ebbb8e62ce66a40321daa50d0f666a811eafd0736",
+      "size": 1884165816
+    },
+    "epoch_2/inst_len.npy": {
+      "sha256": "4d8729b59e6eac71fb40c2bb367b361ea7f91e56b1afb8ed9f132246ae8220cd",
+      "size": 1884165816
+    },
+    "epoch_2/inst_start.npy": {
+      "sha256": "4c720a8d039058e0c9d63a3cec39d16b3b5ef9b773ef32e8c8398adab0021526",
+      "size": 1884165816
+    },
+    "epoch_2/resp_len.npy": {
+      "sha256": "e9bccad8820654999e559a70d5aae306d88162473cfed76ef708a7ff5ba57590",
+      "size": 1884165816
+    },
+    "epoch_2/resp_start.npy": {
+      "sha256": "a21ceef135173c2097e7ba1c783abe2fd04bdabe7765b6cac914cada1935e261",
+      "size": 1884165816
+    },
+    "epoch_3/inst_len.npy": {
+      "sha256": "063b3c506aac87af3b1341ce3b79f60b631c3936b6b2f7dde182cc7cff77e5a5",
+      "size": 1884165816
+    },
+    "epoch_3/inst_start.npy": {
+      "sha256": "7f4ff2cf06695ec0e644fd253ef9b08fde0b1a9c52f7923520bba6e096e8f851",
+      "size": 1884165816
+    },
+    "epoch_3/resp_len.npy": {
+      "sha256": "7bf2e354d58662d4b92a9be4b762768a7890ab6f45e9b88970ab7878dc1d91e9",
+      "size": 1884165816
+    },
+    "epoch_3/resp_start.npy": {
+      "sha256": "bf92affd68da3acece153f7f4d5a7f5749566a8f6c766543c9b509a8df974c2c",
+      "size": 1884165816
+    },
+    "epoch_4/inst_len.npy": {
+      "sha256": "3ffd7d9ef4c0e7eb378096ff5b7df47bfa87f58dae0cf3ae82952201f9f7879a",
+      "size": 1884165816
+    },
+    "epoch_4/inst_start.npy": {
+      "sha256": "2886fc492f307bc157aa3c3faf70b3d0ada1c5cfcb2b32755517490ccc800bdb",
+      "size": 1884165816
+    },
+    "epoch_4/resp_len.npy": {
+      "sha256": "571cbfdc41b6f2cb3a2d70e2db7e1c83fd21fca4997c51aa03a32bc92bed2264",
+      "size": 1884165816
+    },
+    "epoch_4/resp_start.npy": {
+      "sha256": "afda3103b18b63d58d82d7f524474442bc173aa298b55f925828734ba60f004e",
+      "size": 1884165816
+    },
+    "epoch_5/inst_len.npy": {
+      "sha256": "569b626a9a70c7ecaea41346d9e0c7ed2bf2c410f653b136236e2a5e2a347b76",
+      "size": 1884165816
+    },
+    "epoch_5/inst_start.npy": {
+      "sha256": "1095e1e4ec5ed39a437ca7b81cad713eb1b1575a39487a67acf8afc7ac93aeaf",
+      "size": 1884165816
+    },
+    "epoch_5/resp_len.npy": {
+      "sha256": "758f0bba26785dc0598e4bbe855fae8a3dacd927c0c8e3559f4dd071f869331d",
+      "size": 1884165816
+    },
+    "epoch_5/resp_start.npy": {
+      "sha256": "58c7e4f389191e0561f38eb29c31c92d13b62898485623e043fe0926568f66e6",
+      "size": 1884165816
+    },
+    "epoch_6/inst_len.npy": {
+      "sha256": "33542363eab79aac7048acf19ae4983a2ceaf307eade34e02919d4fdea5c21e6",
+      "size": 1884165816
+    },
+    "epoch_6/inst_start.npy": {
+      "sha256": "c3368878f9b8cdc6baca5f20b06431479e01c12eff65159362d9fafbda56e074",
+      "size": 1884165816
+    },
+    "epoch_6/resp_len.npy": {
+      "sha256": "20005835695fb9d2055cbbc06d1accc9508e91726d4fec1be124808b46f3cf16",
+      "size": 1884165816
+    },
+    "epoch_6/resp_start.npy": {
+      "sha256": "c19c34b6d7e127d73173e2f3ef4b7d0922505a8d09eff36343c4c3bbd8fed0fd",
+      "size": 1884165816
+    },
+    "epoch_7/inst_len.npy": {
+      "sha256": "c78f69342473a9e49d018841ae2d2492e3f1ff3440b8f53ef202a0efda1aec22",
+      "size": 1884165816
+    },
+    "epoch_7/inst_start.npy": {
+      "sha256": "2a9fbd91666d8da63b6b3b76237ebe730ddf88922f4627c75cac323082698146",
+      "size": 1884165816
+    },
+    "epoch_7/resp_len.npy": {
+      "sha256": "c79f3b0fb73ee60440f59fa32bc281ce07d51e129f8a0bbf2ce7ef3def156907",
+      "size": 1884165816
+    },
+    "epoch_7/resp_start.npy": {
+      "sha256": "ee97a85ccb37bbe1bd4a2e92216723705878eda6528e2bdc21fc1d440a137e07",
+      "size": 1884165816
+    },
+    "epoch_8/inst_len.npy": {
+      "sha256": "ce5008d87c4c681c1cfa6b245eeafbd3af24018faca225dc79e528556ac174cc",
+      "size": 1884165816
+    },
+    "epoch_8/inst_start.npy": {
+      "sha256": "fdd2f7213b2f86f10df722149c5c1842595672b5f0af7a36ea82f84d3a50f9f1",
+      "size": 1884165816
+    },
+    "epoch_8/resp_len.npy": {
+      "sha256": "1e8bee84074bdcc4978793847e8e986bae6ad1bae3987405d9eb0e5c25c027c7",
+      "size": 1884165816
+    },
+    "epoch_8/resp_start.npy": {
+      "sha256": "d5c1e8f02ea50cad686a056af11fc2829a53621ac96d71e5714fc4805bb27621",
+      "size": 1884165816
+    },
+    "epoch_9/inst_len.npy": {
+      "sha256": "7d5365e389a1dc69c80cb54ba2271980faef9da9c09b63764acd403c3c379b69",
+      "size": 1884165816
+    },
+    "epoch_9/inst_start.npy": {
+      "sha256": "34cb5eb9da9a690ac533703e3637e5ec19e2c94fdd0b936e19d72270d88497f2",
+      "size": 1884165816
+    },
+    "epoch_9/resp_len.npy": {
+      "sha256": "e87e953852958ae4c292bcdd9294234b7dc42b648bbe60d31f265f5f50e7d275",
+      "size": 1884165816
+    },
+    "epoch_9/resp_start.npy": {
+      "sha256": "706fab95c9c4f237e97890ac265e82cf82e4dd0017d6e52947d3ca95f185a96f",
+      "size": 1884165816
+    },
+    "tokens.npy": {
+      "sha256": "3e06e018b70bc7151b115205f186859198e3cdc5fc92ea4683cb84460036a5b7",
+      "size": 894383372988
+    }
+  },
+  "metadata": {
+    "max_seq_len": 4097,
+    "tokenizer_info": {
+      "chat_template_path": "data_io/chat_templates/gemma4_native_chat.jinja",
+      "enable_thinking": false,
+      "template_mode": "jinja_chat_template",
+      "vocab_size": 262144
+    },
+    "total_length": 103214604702,
+    "vocab_size": null
+  },
+  "reference_verification": {
+    "input_policy": "HF-only plus lexdk/DBC",
+    "scope": "all token and epoch-index values; metadata",
+    "status": "matched",
+    "verified_files": 41,
+    "version": 11
+  }
+}

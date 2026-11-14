@@ -1,0 +1,53 @@
+{
+  "input_policy": "pinned HF plus DBC/Lex.dk; no historical token arrays",
+  "signature": {
+    "baseline": "58c0296c8d1edfb2fce75e28b5a3e44b70337c9cf5d41589d5301391e8169770",
+    "direct_manifest": "7a5a88e372dd9cb99b829842224d77698637011cd6524fb35b4be57a511455f0",
+    "extra_code": {
+      "adapter10.py": "385303cfc63291a91f14e81625185e5ff704cc988a2ffd432b4a63df22ca5f64",
+      "adapter11.py": "64d95ba1812c580eb0484ac98f786fa108d36ed0dd73fb0a0a61a9bbaa7e46b9",
+      "adapter9.py": "385303cfc63291a91f14e81625185e5ff704cc988a2ffd432b4a63df22ca5f64",
+      "alexandra.py": "b14b26fb89b372c43e17b840545496da4043d068b1c4a8d68016fe298e1f8155",
+      "build_dolci_tool_use_tokenizer_staging.py": "b5991296375a2c1f23988b34073681eaa857ab493d8b9ac532298a6519e244c9",
+      "convert_dfm9_extension.py": "712b810c68c9cd9a74a853bc3eb527a3debafb546bceeca677284a9be15c6b10",
+      "convert_dfm9_new_sources.py": "6770be09775e3166e9768cc61a13fc6497809503b2e21298cfb4cc43c84a6ef6",
+      "convert_nemotron_swe_windowed.py": "d1da23386b0bf8bc52c2303ab8a79326aef6dcb1fd164ed9fd8febcc2bee7d67",
+      "fineinstructions.py": "0c0cbe12b739fc5919e70c2bffb8583a99edf6d6ecea054084b1978bc9589885",
+      "materialize10.py": "afb30496732db977b4ac67c8cd824da51170b6197f973176c2edc0ebc735db6d",
+      "medical.py": "3c0e7ea7d1d63af1d020ab4dd7f48ef520f205184378a30b595051c8fde98982",
+      "native10.py": "07449774e7b259aab65729d0d951b5728df6b341c626906e99461675032c16c1",
+      "prefix.yaml": "4b5820c52addd7be06c508ed970771b431734d48f8eeb313d9c3b5c273d6108b",
+      "prepare_dfm7_special_sources.py": "5dc95b8d43a230c181a7d578e4e0a179617c39978007e4304dd092037da8105b",
+      "repair_dolci_tool_use.py": "faced3d6e89cf7826ecfd4ae584b458f31e6375b234a6086d9bbb56ba7879bba",
+      "sampler.py": "66150668cd91d551b3003cc693a5f7f8c51fa633663325aa3fd4dc041be3b347",
+      "synthetic_values_model_charter.py": "b593028c96761938b581305571d54db3c781f18f50b1682a1cbddccfb27ed315",
+      "template10.jinja": "d8ae62ccf8e47299c8e912a86b16e93bf6b195d24e8b06fffb865e061e89f07e",
+      "template11.jinja": "d8ae62ccf8e47299c8e912a86b16e93bf6b195d24e8b06fffb865e061e89f07e",
+      "template9.jinja": "33204f1acb5bd0002713e16a593847f24ceeafe711ed88bda2a352dc996a3373"
+    },
+    "manifest": "e215062cb270de432a18e5656441cfdcf662ee6d4a97fc57be54ded7b299a229",
+    "software": {
+      "tools/build_mtc_v1_direct.py": "0758c6bb919f4985d4b982a1786cc338193daaaedc383f56b90a109119693a57",
+      "tools/mtc_direct_workers.py": "fa4e473730cbea6b8f70d71c64b9e54319d141603e4dbaddc7d36a5ceacfc8aa"
+    },
+    "template": "33204f1acb5bd0002713e16a593847f24ceeafe711ed88bda2a352dc996a3373",
+    "tokenizer": "aef4928a8b56cfc053c71168bd859cbdb63b0bf3c6fec01d0de9b1bc7934653c",
+    "v15_software": {
+      "build_mtc_v15_direct.py": "a678732176c5a82ea298b435eb13cfe64d74d9133ba0920a698d8233d5ae94f9",
+      "mtc_v15_sources.py": "ba1222bd3333e6ef0c4bb9763dab52a74ee5a99330b89fd38beb5429f987ed86",
+      "mtc_v15_workers.py": "9b5a2aa5736c66903cccee06bf2787aaa9d1bba9858251ca6a70f816ebef0b32"
+    },
+    "vendor_manifest": "f8451842b1beb84be3c233e5c0629931856f9d874894de5a974588155c22805c"
+  },
+  "status": "matched",
+  "summary": {
+    "epochs": 10,
+    "max_seq_len": 4097,
+    "rows": 2355207110,
+    "tokens": 223595843215,
+    "total_length": 103214604702
+  },
+  "target": "MTCv1.5 = DFM11",
+  "tasks": 16023,
+  "verified_files": 41
+}
