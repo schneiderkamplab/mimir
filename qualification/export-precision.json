@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-22",
+  "status": "passed",
+  "full_cpu_tests": 314,
+  "cpu_subtests": 28,
+  "regressions": [
+    "mixed FP32/BF16 live export",
+    "mixed FP32/BF16 EMA export",
+    "uniform BF16 live export",
+    "uniform BF16 EMA export"
+  ],
+  "actual_checkpoint": "default XXS DFM15 step_20000",
+  "export_attempt": 2,
+  "ema": true,
+  "source_dtypes": [
+    "torch.bfloat16",
+    "torch.float32"
+  ],
+  "export_dtype": "torch.float32",
+  "validation": "exact logits and dtype after serialization; checkpoint hashes validated",
+  "cpu_campaign": {
+    "status": "passed",
+    "device": "cpu",
+    "steps": 4,
+    "exact": [
+      "weights",
+      "optimizer",
+      "EMA",
+      "RNG",
+      "losses",
+      "recurrence/LR schedules",
+      "sample position"
+    ],
+    "campaign": [
+      "train",
+      "checkpoint",
+      "EMA export",
+      "local evaluation",
+      "resume",
+      "disk suspension"
+    ]
+  },
+  "scheduler": "alive; 33 default evaluation jobs pending GPU availability",
+  "gpu_work_started_for_fix": false
+}

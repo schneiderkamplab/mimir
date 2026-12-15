@@ -45,6 +45,21 @@ def export(checkpoint, output, tokenizer, *, ema=True):
                 elif name.endswith('.weight'):raise ValueError(f'Missing EMA: {name}')
     native=cfg['arch'] | {k:meta[k] for k in ('vocab_size','max_seq_len')}
     model=convert_checkpoint(state,native).eval()
+    # Transformers infers serialization dtype from the first parameter, which
+    # can be the BF16 recurrent initial state ahead of FP32 master/EMA weights.
+    # Promote floating checkpoint tensors to a common lossless precision before
+    # saving; never let that ordering silently downcast the trained weights.
+    source_dtypes=sorted({str(value.dtype) for value in state.values() if value.is_floating_point()})
+    export_dtype=None
+    for value in model.state_dict().values():
+        if value.is_floating_point():
+            export_dtype=value.dtype if export_dtype is None else torch.promote_types(export_dtype,value.dtype)
+    if export_dtype is None:raise ValueError('Export contains no floating-point model tensors')
+    # Leave nonpersistent rotary frequencies at their constructor precision;
+    # casting them would differ from from_pretrained's reconstruction.
+    model.load_state_dict({name: value.to(export_dtype) if value.is_floating_point() else value
+                           for name,value in model.state_dict().items()}, strict=True, assign=True)
+    model.config.dtype=export_dtype
     tok=AutoTokenizer.from_pretrained(tokenizer,local_files_only=True)
     if not tok.chat_template:raise ValueError('Tokenizer must own an explicit chat template')
     for target in (model.config,model.generation_config):
@@ -60,7 +75,8 @@ def export(checkpoint, output, tokenizer, *, ema=True):
         restored=AutoModelForCausalLM.from_pretrained(stage,local_files_only=True).eval()
         ids=torch.tensor([[1,2,3]])
         with torch.no_grad():torch.testing.assert_close(model(ids).logits,restored(ids).logits,rtol=0,atol=0)
-        (stage/'export_receipt.json').write_text(json.dumps({'schema':1,'architecture':'mimir2','checkpoint_manifest':manifest,'ema':ema},indent=2))
+        (stage/'export_receipt.json').write_text(json.dumps({'schema':1,'architecture':'mimir2','checkpoint_manifest':manifest,'ema':ema,
+            'source_dtypes':source_dtypes,'export_dtype':str(export_dtype)},indent=2))
         stage.rename(output)
     except BaseException:
         shutil.rmtree(stage);raise
