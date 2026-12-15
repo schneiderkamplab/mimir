@@ -29,7 +29,7 @@ def ensure_base(args):
   if not p.exists():raise ValueError('Missing verified base cache')
  return BASE/'runtime/tokenizers/gemma4/resolved/tokenizer.json'
 
-def build(args):
+def build(args, *, replay=None):
  W.mkdir(exist_ok=True)
  with (W/'runner.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -41,8 +41,8 @@ def build(args):
     prior=load(W/'verified.json')
     if prior.get('status')!='matched' or prior.get('verified_files')!=13 or prior['baseline']!=digest(V/'expected_dfm15.json') or prior['signature']['manifest']!=digest(V/'direct-source-manifest.json'):raise ValueError('Verified receipt does not match frozen recipe')
     status('complete',status='matched');print('MTC v1.8 already verified');return
-   status('base');token=ensure_base(args)
-   signature=dict(manifest=digest(V/'direct-source-manifest.json'),base_receipt=digest(BASE/'verified.json'),tokenizer=digest(token),software={p.name:digest(p) for p in (Path(__file__),ROOT/'tools/mtc_v18_pipeline.py',ROOT/'tools/mtc_v18_workers.py')})
+   status('base');token=ensure_base(args) if replay is None else replay.base(args,BASE)
+   signature=dict(manifest=digest(V/'direct-source-manifest.json'),base_receipt=digest(BASE/('verified.json' if replay is None else 'replay.json')),tokenizer=digest(token),software={p.name:digest(p) for p in (Path(__file__),ROOT/'tools/mtc_v18_pipeline.py',ROOT/'tools/mtc_v18_workers.py')})
    if (W/'run.json').exists() and load(W/'run.json')!=signature:raise ValueError('Recipe/software changed; preserve prior receipts before migration')
    write_json(W/'run.json',signature);fingerprint=common.fingerprint(signature)
    if (W/'verified.json').exists():print('MTC v1.8 already verified');return
@@ -117,6 +117,9 @@ def build(args):
    status('assemble-epochs')
    with pipe.pool(min(3,args.workers)) as pool:reports=list(pool.map(pipe.assemble_epoch,[(i,[str(p) for p in layers],entries,offsets) for i in range(3)]))
    metadata=load(BASE/'sampled/metadata.json');metadata['total_length']=round(sum(r['tokens'] for r in reports)/3);metadata['tokenizer_info']['chat_template_path']='MTCv1.8/code/native-template.jinja';metadata['reasoning_policy']=dict(mode='per_example_native_thinking_or_direct',scope='listed repaired sources; inherited rows unchanged',receipt='provenance/mtcv18-repairs.json');write_json(W/'sampled/metadata.json',metadata)
+   if replay:
+    write_json(W/'replay.json',signature)
+    return
    status('compare');expected=load(V/'expected_dfm15.json')
    if len(expected['files'])!=13 or not expected['metadata']:raise ValueError('Reference baseline incomplete')
    sys.path.insert(0,str(ROOT/'MTCv1'))

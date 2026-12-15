@@ -65,13 +65,15 @@ def plan(m,inputs,converted,extra,signature,workers):
  write_json(WORK/'tokenization-plan.json',dict(jobs=jobs,groups=groups))
  return jobs,groups
 
-def build(args):
+def build(args, *, replay=None):
  WORK.mkdir(exist_ok=True)
  with (WORK/'runner.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   base.WORK=WORK
   try:
    m=load(VENDOR/'direct-source-manifest.json');expected=load(VENDOR/'expected_dfm11.json')
+   if replay:
+    replay.prepare(m,WORK)
    if len(expected['files'])!=41 or not expected['metadata']:raise ValueError('Baseline freeze incomplete')
    if (WORK/'verified.json').exists():
     prior=load(WORK/'verified.json')
@@ -93,11 +95,17 @@ def build(args):
      if i%25==0 or i==len(jobs):base.status_update('tokenize',completed=i,total=len(jobs),workers=args.workers,last=result);print(f'Tokenization {i}/{len(jobs)}',flush=True)
    base.status_update('assemble')
    with ThreadPoolExecutor(max_workers=min(16,args.workers)) as pool:list(pool.map(join_task,[(n,p,WORK/'tokenized'/n,base.fingerprint(signature)) for n,p in sorted(groups.items())]))
+   if replay:
+    replay.fill_slots(WORK/'tokenized')
+    m['tasks'].extend(dict(name=name) for name in replay.slots)
    write_json(WORK/'tokenized/tokenizer_info.json',m['tokenizer_info'])
    if {p.name for p in (WORK/'tokenized').iterdir() if p.is_dir()}!={t['name'] for t in m['tasks']}:raise ValueError('Task inventory mismatch')
    sample=WORK/'sampled'
    if not (WORK/'sample-complete.json').exists():
     base.status_update('sample');base.command([sys.executable,VENDOR/'code/sampler.py',f'tokenized_path={WORK/"tokenized"}',f'output_path={sample}',f'prefix_config_path={VENDOR/"code/prefix.yaml"}','epochs=10','seed=0',f'concat_workers={min(32,args.workers)}'],WORK/'logs/sample.log');write_json(WORK/'sample-complete.json',signature)
+   if replay:
+    write_json(WORK/'replay.json',dict(signature=signature,slots=replay.slots))
+    return
    base.status_update('compare')
    from scripts.mtc_portable import compare_file,metadata
    for i,(name,spec) in enumerate(expected['files'].items(),1):

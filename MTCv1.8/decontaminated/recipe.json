@@ -1,0 +1,337 @@
+{
+  "dataset": "DFM15-decontaminated",
+  "policy": "combined_20_no_agreement_sources",
+  "audit_identity": "222e89753b2e4c780af002faa2f9a93c621234524f59f896c223f2158fd79979",
+  "stored_tokens": 261400546235,
+  "removed_stored_tokens": 2734406610,
+  "intervals_sha256": "7c9f4bbba08778e220a9cd9e1a1caeb03b5bb174aafe76ca1a2b0e2b429d99c6",
+  "epochs": [
+    {
+      "epoch": 0,
+      "rows": 405324394,
+      "tokens": 133801645061,
+      "added_rows": 1620865,
+      "added_tokens": 145494219,
+      "removed_rows": 3088306,
+      "removed_tokens": 714985673
+    },
+    {
+      "epoch": 1,
+      "rows": 405324340,
+      "tokens": 133800904238,
+      "added_rows": 1620865,
+      "added_tokens": 145494219,
+      "removed_rows": 3088212,
+      "removed_tokens": 714804000
+    },
+    {
+      "epoch": 2,
+      "rows": 405324181,
+      "tokens": 133801222136,
+      "added_rows": 1620865,
+      "added_tokens": 145494219,
+      "removed_rows": 3088351,
+      "removed_tokens": 714856403
+    }
+  ],
+  "sample_seed": 20261206,
+  "samples_per_epoch": 32,
+  "source_caps": {
+    "lexdk": 0,
+    "dbc": 0,
+    "dbc_repaired": 0
+  },
+  "registry": "5426503fc97409122f6789e1c9d76aff51f15cb1dc590059283f447e2ff85abb",
+  "arrays": {
+    "epoch_0/addition_positions.npy": "a44887405a1efbab25c787b4914c79bd982e47d4ef6a76cb66ba482f7f783be9",
+    "epoch_1/addition_positions.npy": "cdbeee74436f58441f1e86fd8cdfc6e16c6b4c62c4d8963eb3dace7e81a2e6fb",
+    "epoch_0/category_id.npy": "da151b2360726e3b9046760734be04b4747165a049dbe9a8c7686e36ce44d4ca",
+    "epoch_0/inst_len.npy": "de0f1b5b61dd6db50ce08bddad8237a033304442fdc793dc56d987a7ee2374f5",
+    "epoch_1/inst_len.npy": "3ce33c2282cf62101a772eefdf7b34b0369504cae839fc6d1ef3af69e12aca34",
+    "epoch_0/resp_len.npy": "821db1dd4cd8137778d03f079fe0e4a18144a6ab052c8e15c672a5d082178543",
+    "epoch_2/addition_positions.npy": "160821df489a22c891d5968c681a8064c924ea5ea0f50c1e4ebfbc27a64f0b5d",
+    "epoch_0/resp_start.npy": "1a813cc751a797b5fac64f852c9cbeebce6c31ce6205150a7065ec47886a2a7a",
+    "epoch_1/resp_len.npy": "b24ebe526796e3d319e6aa8140449c3dca0f0a44728fc476b20406e5d2fb16ee",
+    "epoch_0/inst_start.npy": "3442f0d3a8fab4a64c0809ebc2316106a57234b3f6be5b5081dd309fc5461def",
+    "epoch_1/inst_start.npy": "3a66151e71e2a9a836b100214d3c4f26e1a7a4ad2f149bb081eea380d565e5cb",
+    "epoch_1/resp_start.npy": "9c3d6293f6f83366d4c8b7e094075f5fa0e5079fa5650ee3cd97f0b338939736",
+    "epoch_2/inst_len.npy": "0aebf5474d93b2e0cae334f6e62aeca850dab9b86d6995ba67084a561f330b8c",
+    "epoch_2/inst_start.npy": "e4b707259312ad8231daac1311ff0bc689a970a49c955b4c50d166dc7738a0ab",
+    "epoch_2/resp_len.npy": "544b28b0b65e719fc9e2b4e37726394c8a0ad10b8054648ef7edccad41ff904d",
+    "epoch_2/resp_start.npy": "c14655f10ed1f4785d722937683bc95b7956e2de4fd75c87456e4e0755048456"
+  },
+  "slots": {
+    "dbc__dbc-abstracts_0001.parquet": [
+      74538010,
+      544036
+    ],
+    "dbc__dbc-abstracts_0002.parquet": [
+      74506650,
+      565954
+    ],
+    "dbc__dbc-abstracts_0003.parquet": [
+      73969140,
+      558335
+    ],
+    "dbc__dbc-abstracts_0004.parquet": [
+      75657301,
+      553220
+    ],
+    "dbc__dbc-abstracts_0005.parquet": [
+      78669438,
+      608533
+    ],
+    "dbc__dbc-abstracts_0006.parquet": [
+      78904480,
+      621505
+    ],
+    "dbc__dbc-abstracts_0007.parquet": [
+      74951615,
+      514328
+    ],
+    "dbc__dbc-abstracts_0008.parquet": [
+      76280250,
+      689996
+    ],
+    "dbc__dbc-abstracts_0009.parquet": [
+      73122670,
+      515054
+    ],
+    "dbc__dbc-abstracts_0010.parquet": [
+      72733153,
+      536730
+    ],
+    "dbc__dbc-abstracts_0011.parquet": [
+      72409494,
+      542811
+    ],
+    "dbc__dbc-abstracts_0012.parquet": [
+      72068741,
+      551982
+    ],
+    "dbc__dbc-abstracts_0013.parquet": [
+      71206790,
+      545561
+    ],
+    "dbc__dbc-abstracts_0014.parquet": [
+      71479939,
+      554464
+    ],
+    "dbc__dbc-abstracts_0015.parquet": [
+      71944079,
+      536618
+    ],
+    "dbc__dbc-abstracts_0016.parquet": [
+      72013699,
+      557372
+    ],
+    "dbc__dbc-abstracts_0017.parquet": [
+      72664426,
+      552334
+    ],
+    "dbc__dbc-abstracts_0018.parquet": [
+      72232975,
+      535321
+    ],
+    "dbc__dbc-abstracts_0019.parquet": [
+      74317034,
+      567829
+    ],
+    "dbc__dbc-abstracts_0020.parquet": [
+      75608148,
+      557573
+    ],
+    "dbc__dbc-abstracts_0021.parquet": [
+      64513191,
+      454427
+    ],
+    "dbc__dbc-faktalink.parquet": [
+      2100950,
+      5991
+    ],
+    "dbc__dbc-farfatterweb.parquet": [
+      1461342,
+      2831
+    ],
+    "dbc__dbc-reviews.parquet": [
+      59325786,
+      214035
+    ],
+    "dbc_repaired__dbc-abstracts_0001.parquet": [
+      45543409,
+      423075
+    ],
+    "dbc_repaired__dbc-abstracts_0002.parquet": [
+      41609226,
+      391590
+    ],
+    "dbc_repaired__dbc-abstracts_0003.parquet": [
+      41673871,
+      382358
+    ],
+    "dbc_repaired__dbc-abstracts_0004.parquet": [
+      47177002,
+      414266
+    ],
+    "dbc_repaired__dbc-abstracts_0005.parquet": [
+      46653750,
+      413119
+    ],
+    "dbc_repaired__dbc-abstracts_0006.parquet": [
+      25671182,
+      225296
+    ],
+    "dbc_repaired__dbc-abstracts_0007.parquet": [
+      48205140,
+      417398
+    ],
+    "dbc_repaired__dbc-abstracts_0008.parquet": [
+      37556208,
+      386587
+    ],
+    "dbc_repaired__dbc-abstracts_0009.parquet": [
+      42578618,
+      379541
+    ],
+    "dbc_repaired__dbc-abstracts_0010.parquet": [
+      49241532,
+      520912
+    ],
+    "dbc_repaired__dbc-abstracts_0011.parquet": [
+      49776226,
+      530384
+    ],
+    "dbc_repaired__dbc-abstracts_0012.parquet": [
+      49822722,
+      540724
+    ],
+    "dbc_repaired__dbc-abstracts_0013.parquet": [
+      49876151,
+      538368
+    ],
+    "dbc_repaired__dbc-abstracts_0014.parquet": [
+      49508397,
+      544759
+    ],
+    "dbc_repaired__dbc-abstracts_0015.parquet": [
+      49728676,
+      526457
+    ],
+    "dbc_repaired__dbc-abstracts_0016.parquet": [
+      49577434,
+      546869
+    ],
+    "dbc_repaired__dbc-abstracts_0017.parquet": [
+      49150545,
+      534274
+    ],
+    "dbc_repaired__dbc-abstracts_0018.parquet": [
+      48387024,
+      488431
+    ],
+    "dbc_repaired__dbc-abstracts_0019.parquet": [
+      44594458,
+      445124
+    ],
+    "dbc_repaired__dbc-abstracts_0020.parquet": [
+      42418654,
+      393656
+    ],
+    "dbc_repaired__dbc-abstracts_0021.parquet": [
+      35685035,
+      317868
+    ],
+    "dbc_repaired__dbc-reviews.parquet": [
+      40107157,
+      156188
+    ],
+    "lexdk__lexdk_articles.parquet": [
+      66019501,
+      108711
+    ]
+  },
+  "additions": [
+    {
+      "name": "faroese-dyna-instruct",
+      "repo": "danish-foundation-models/faroese-dyna-instruct",
+      "revision": "a27cb2696d6fd2285d73e4bae04aa87e1bd26b1f",
+      "files": {
+        "data/dynaword-reverse-instruct/dynaword-reverse-instruct.parquet": "d56f22390d916fd7b38dcb7a48e0f79a1a7477f7f2ed27093489c2b26be988a0",
+        "data/faroese-flan-fmd/faroese-flan-fmd.parquet": "a9d8d2b3871037a53aae8c1020a7851acc16f896531d91cbebe5a47b7472d7d3",
+        "data/faroese-flan-fo-wikisource/faroese-flan-fo-wikisource.parquet": "340568b08bfc91952e4c60183cb70df92b32ff08a46035fa006ad9e7b8dfb7d4",
+        "data/faroese-flan-fo-wiktionary/faroese-flan-fo-wiktionary.parquet": "baf1590e248c6067c1b9070e95759054f0dc2d405a9c5f4015c5dbf771beba42",
+        "data/faroese-flan-fpsc/faroese-flan-fpsc.parquet": "e91daa80dfe134f48ef2f7e72f2074a925b0313cfa275a8ef1804d74acefa875",
+        "data/faroese-flan-gerdabokur/faroese-flan-gerdabokur.parquet": "e594fc93cf7493dfd40cf0ae0c64667e77033dbfecd594663c66892fe859c941",
+        "data/faroese-flan-islex-fo/faroese-flan-islex-fo.parquet": "636c8908aeb4f286cceeaa701f3e98f02e8b973d086a643474886eae9e3bb12e",
+        "data/faroese-flan-kunngerdaportalur/faroese-flan-kunngerdaportalur.parquet": "c02c8113fd1d24568acaf2a7866299ac7afecf323f21643ac66fa6c884462377",
+        "data/faroese-flan-logir/faroese-flan-logir.parquet": "687f1e6ca1c319f45ebf8ee4fb47e585851faf9fd8b0de1cd8bfae89f12af067",
+        "data/faroese-flan-logting-spurningar/faroese-flan-logting-spurningar.parquet": "8ba8d540f3d23cc72f512c51f9655f3b727622080bffba6243c1888e048a5a5f",
+        "data/faroese-flan-lum/faroese-flan-lum.parquet": "68dcb7f587cb40e92856b19df602994629eac44168aaef12fdb7159122c41199",
+        "data/faroese-flan-ravnlex/faroese-flan-ravnlex.parquet": "56d447a458ec0bb3dd3be2fda4ea56bacb716565792eb7af9300afccd484b357",
+        "data/faroese-flan-sprotin/faroese-flan-sprotin.parquet": "05651510605b0ef3a1fc1af130a9c815ea1f5da0eb9e5d911d4262c6f6bb3173"
+      },
+      "rows": 1008797,
+      "tokens": 75274250
+    },
+    {
+      "name": "icelandic-dyna-instruct",
+      "repo": "danish-foundation-models/icelandic-dyna-instruct",
+      "revision": "650c1e80c8f91fece52348b8f80cf16e726e0844",
+      "files": {
+        "data/dynaword-reverse-instruct/dynaword-reverse-instruct.parquet": "6bb9c426ecabe2dbf4141bdebbd706dbc53939630f145da3c70046f00a85b493",
+        "data/icelandic-flan-bin-dmii/icelandic-flan-bin-dmii.parquet": "2858caff8b8e5679ccdd5ab7acd1316dc9aade6af1c5a94faa303597c111f2fc",
+        "data/icelandic-flan-dim-valency/icelandic-flan-dim-valency.parquet": "f36cd6a6e7d6139d64295af2c71c799c9d4e9cbd97fefa24d734f178aa06d4c3",
+        "data/icelandic-flan-dmii-abbr/icelandic-flan-dmii-abbr.parquet": "50f8ec8c28308d8fde973388ea8687bd81682d15037184427c07915deab138f4",
+        "data/icelandic-flan-ejournals-is/icelandic-flan-ejournals-is.parquet": "9ed4cdec580a33a97e67b6e68f74cdf10d8d8abf2656b2ec574961ebcd01a530",
+        "data/icelandic-flan-enis-glossary/icelandic-flan-enis-glossary.parquet": "46e363b6e46d444746a915b2b84a71d8eb59a492b2226c8eb611b076ff046c5f",
+        "data/icelandic-flan-eso/icelandic-flan-eso.parquet": "5842b80c16bf1c754cf432040695a25924af562584664d02f8c8f6331c832c4a",
+        "data/icelandic-flan-hagstofa/icelandic-flan-hagstofa.parquet": "80a9e22d0bd68fd174daffc07ea7ab381cb4b721351eb112d74954964e364f61",
+        "data/icelandic-flan-icesquer/icelandic-flan-icesquer.parquet": "2fe33d7f0e42a8ebae9b78550d6e8a92d4fbcc4f7d33b17ef0f08a580b2c66e4",
+        "data/icelandic-flan-icewordnet/icelandic-flan-icewordnet.parquet": "95696f667deeb6eb1a993159123bffda9b22472ae08fff81bbd8656acf991f4c",
+        "data/icelandic-flan-igc-news/icelandic-flan-igc-news.parquet": "97b56ea727a8e2098760278475c4fe638436c692c2d7271b0937e7c63b8b3a52",
+        "data/icelandic-flan-islensk-nutimamalsordabok/icelandic-flan-islensk-nutimamalsordabok.parquet": "c1741654db0a8a90d768f0d984f4817ea9b1445b05ce8ae2a141a8f5fbf71c40",
+        "data/icelandic-flan-islex/icelandic-flan-islex.parquet": "2e9ae15675901b4425950b5458cbd5371194de44ff42c0e35a96bb6603c7b96e",
+        "data/icelandic-flan-ordanet/icelandic-flan-ordanet.parquet": "049b9f47c5f60d74c1f5b6b513a71e0de5a270c1b1b5b51fd66058ebc96d2650",
+        "data/icelandic-flan-ordskiptingar/icelandic-flan-ordskiptingar.parquet": "8a3d29be4169860322795e4a3d8e1c948f72db929734720f4ef70086f16861ca",
+        "data/icelandic-flan-rafbokavefur/icelandic-flan-rafbokavefur.parquet": "170ef1ea4d15acb8be1b660ca5b5a01c0e79b1b4187fc451786bb255f30d96d4",
+        "data/icelandic-flan-spjallromur/icelandic-flan-spjallromur.parquet": "d342edcded0a2d5cba558ec8f32836350b7a78f10dd7968bd8e734feb3cc772e",
+        "data/icelandic-flan-stjornartidindi/icelandic-flan-stjornartidindi.parquet": "63bbe47abf4eb6fd4fb1d7beda208cc5c63f85157b6feeb986e5ce631fe7002a",
+        "data/icelandic-flan-umbodsmadur/icelandic-flan-umbodsmadur.parquet": "98a170d6d69750806852cc614cd27a8de3fe3b9337233a0f5ced3196c76a7620"
+      },
+      "rows": 610104,
+      "tokens": 100239190
+    },
+    {
+      "name": "gsm-symbolic-en-train",
+      "repo": "danish-foundation-models/multilingual-gsm-symbolic",
+      "revision": "75ce20d919d93ba78340adc6f70d2120f3ca3ce3",
+      "files": {
+        "data/eng/train_synthetic-00000-of-00001.parquet": "5560819ab719d3f96265e3253f4c90cc19874ef97033646a8aa2baa400b96ff0"
+      },
+      "rows": 3799,
+      "tokens": 682844
+    },
+    {
+      "name": "linguistic-quality-da",
+      "repo": "danish-foundation-models/linguistic-quality",
+      "revision": "884c73cce486243ff2b17bf26b5c22abd25bc73f",
+      "files": {
+        "train.parquet": "33570cec3d792d1711bdf1122f23901ce7e523e2fa6de6da407d7f49d9215fed"
+      },
+      "rows": 615,
+      "tokens": 101629
+    }
+  ],
+  "checksums": {
+    "first-pass-edits.json.gz": "952de05ad588a903c87623fd5651826c51158cf1f699f62ffa2c17340512fec0",
+    "token-blocks.json": "0b7661e72318f01bfdad6af253d0b8eb431ddd7a3bc9d9fd229660023197c2fb",
+    "source-ranges.json.gz": "4517c2f74f07230fea1593dcbfb53b2a3002e6ad6776d2aebaa32c91655ba08e",
+    "conditioning.npz": "037bbef643b64ee70852e9c725a970a0a9ac759c64afb62cc781a2e0d877343c",
+    "removal-intervals.npy": "7c9f4bbba08778e220a9cd9e1a1caeb03b5bb174aafe76ca1a2b0e2b429d99c6"
+  },
+  "manifests": {
+    "MTCv1/direct-source-manifest.json": "e215062cb270de432a18e5656441cfdcf662ee6d4a97fc57be54ded7b299a229",
+    "MTCv1.8/direct-source-manifest.json": "601fb57fc9a26f14cfe64ddacc88edd77ed7bfe123223c2313c35ea05fa27bbb",
+    "MTCv1.5/direct-source-manifest.json": "7a5a88e372dd9cb99b829842224d77698637011cd6524fb35b4be57a511455f0"
+  }
+}

@@ -1,5 +1,7 @@
 # Update log
 
+- 2026-12-15: Documented [agreement-free DFM15 reconstruction](pages/training-corpus-rebuild.md#dfm15-decontaminated-2026-12-15) and HF input inventory.
+
 ## 2026-10-20
 
 Created independent Mimir package and OKF v0.2 bundle. Captured

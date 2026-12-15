@@ -12,3 +12,48 @@ Completion requires all 13 frozen NPY hashes, portable metadata and structural
 validation. Tokens use the historical signed int32 NPY format; sampled indices
 retain their historical 64-bit integer format. The portable proof is
 `provenance/mtcv18-direct-rebuild.json`.
+
+## DFM15-decontaminated
+
+Run these commands from the Mimir repository root with the MTC dependencies.
+
+```sh
+python tools/build_mtc_v18_decontaminated.py inventory --output /tmp/dfm15-decontaminated.md
+python tools/build_mtc_v18_decontaminated.py build --workers 32
+```
+
+The default build uses pinned HF data and the bundled replay files. Access to
+individual datasets and the Gemma tokenizer may require authentication.
+Set `--tokenizer` to a compatible tokenizer directory if needed. The default
+workspace is `builds/MTCv1.8-decontaminated`. Allocate several TB for conversion,
+tokenization, the intermediate samples and the final 1.09 TB corpus. Use
+`--work` to select an isolated workspace. Only its final `sampled/` directory
+is intended for training.
+
+For a faster rebuild from the existing direct MTC v1.8 cache, append
+`--native builds/MTCv1.8-direct/sampled`. This path defaults to the resolved
+tokenizer in the direct v1.5 cache. A tokenizer override here must point to a
+directory with the resolved MTC tokenizer. An optional `--additions DIR` uses
+local files under `DIR/<addition name>/<HF path>` for the four final additions.
+All 34 files are checked against the recipe.
+
+The earlier direct target ends after native reasoning repair. The training
+mixture includes four further datasets and two numeric-answer conditioning
+passes. The files under `decontaminated/` freeze the following information.
+
+* The 47 excluded Lex.dk and DBC shards contribute only their backing lengths
+  and eligible row counts. Sparse zero arrays preserve the original sampler's
+  offsets and permutation sizes. No agreement data is acquired on the default
+  path. The intermediate `base/` and `native/` trees contain placeholders.
+* The four HF additions are interleaved with seed 15000 plus the epoch number.
+  The two conditioning maps select exact source rows. The first 1,250 edits
+  replay token suffix replacements. The next 521,883 rows are decoded, rewritten
+  and encoded with the frozen tokenizer.
+* The 86,965 half-open removal intervals encode the combined-20 audit including
+  agreement exclusions. The script replays that decision without rerunning the
+  benchmark audit. It keeps draw order and multiplicity, projects both offsets
+  and reconstructs the category and addition sidecars.
+* SHA-256 checks cover retained bytes per original token block and all 16 epoch
+  arrays. A mismatch prevents promotion from `sampled.partial/` to `sampled/`.
+  The output uses portable Mimir metadata. Audit logs and decoded examples
+  from the original build are outside the reconstruction target.

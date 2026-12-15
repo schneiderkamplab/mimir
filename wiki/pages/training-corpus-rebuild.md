@@ -4,7 +4,7 @@ title: MTC v1 (Mimir Training Corpus 1.0) rebuild
 description: Self-contained driver that materializes the vendored DFM1-8 rebuild pipeline, acquires pinned HF inputs, rebuilds every generation, and validates the corpus against the V1 contract.
 status: draft
 confidence: high
-last_updated: 2026-11-14
+last_updated: 2026-12-15
 ---
 # MTC v1 (Mimir Training Corpus 1.0) rebuild
 
@@ -781,3 +781,30 @@ access; the focused cache tests passed after that refinement.
 Mimir OKF validation passes. HRM-Text's before/after validator output is identical:
 one pre-existing oversized scheduler-page error and 14 existing broken-link
 warnings, with no new validation findings from this cleanup.
+
+## DFM15-decontaminated (2026-12-15)
+
+Scope clarification for the November receipt. The verified direct MTC v1.8
+target ends with native repairs at 263,803,473,872 tokens. The training sample
+used for the audit also includes four HF additions and two conditioning passes
+that append 331,478,973 tokens before filtering. The earlier 13-array proof
+remains valid for its native target.
+
+Run `python tools/build_mtc_v18_decontaminated.py inventory` for the file-level
+HF inventory or use `build` for the [reconstruction](../../MTCv1.8/README.md#dfm15-decontaminated).
+The direct v1.5 manifest covers inherited acquisition. Its 12,179 HF inputs,
+15,389 later HF inputs and 34 training addition files cover 1,423 repositories
+at 1,424 pins. All 27,602 inventory entries matched the manifests and addition
+recipe. Live HF access rights were not tested.
+
+The clean runtime initialized without agreement sources. The frozen sampler
+matched eligible counts and backing lengths for all 47 excluded shards using
+empty placeholders. A CPU replay from the existing direct native sample and
+cached HF additions reproduced every appended token and all 16 epoch arrays,
+including sidecars. Mimir validation with the reconstructed indices and the
+qualified backing passed for 1,215,972,915 draws. No full fresh upstream
+retokenization or second TB-scale corpus was needed for these checks.
+
+All 15,744 retained-token block digests matched the audit proof in a streaming
+comparison over the direct backing and regenerated extension. The 22 focused
+CPU tests for direct v1.5, v1.8, decontamination and owned inputs passed.
