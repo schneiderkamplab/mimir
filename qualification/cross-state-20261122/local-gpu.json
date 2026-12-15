@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "requests": 3,
+  "decode_tokens": 12,
+  "max_logprob_error": 0.003932952880859375,
+  "cache_slots": 16,
+  "scope": "tiny BF16 TP1 eager prefill and cached decode; not production performance"
+}

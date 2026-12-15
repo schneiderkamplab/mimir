@@ -672,10 +672,9 @@ index 0000000000..51f983fabb
 +    unittest.main()
 diff --git a/vllm/model_executor/models/mimir2.py b/vllm/model_executor/models/mimir2.py
 new file mode 100644
-index 0000000000..081733b318
 --- /dev/null
 +++ b/vllm/model_executor/models/mimir2.py
-@@ -0,0 +1,525 @@
+@@ -0,0 +1,576 @@
 +# SPDX-License-Identifier: Apache-2.0
 +# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 +"""Mimir2 recurrent serving with request-owned attention caches.
@@ -685,6 +684,7 @@ index 0000000000..081733b318
 +"""
 +
 +from collections.abc import Iterable
++import copy
 +
 +import torch
 +from torch import nn
@@ -700,6 +700,7 @@ index 0000000000..081733b318
 +from vllm.config import VllmConfig
 +from vllm.model_executor.layers.attention import Attention, PrefillPrefixLMAttention
 +from vllm.model_executor.layers.layernorm import RMSNorm
++from vllm.model_executor.layers.linear import MergedColumnParallelLinear
 +from vllm.model_executor.layers.logits_processor import LogitsProcessor
 +from vllm.model_executor.layers.vocab_parallel_embedding import (
 +    ParallelLMHead,
@@ -838,12 +839,47 @@ index 0000000000..081733b318
 +        return output
 +
 +
++class Mimir2CrossAttention(HrmTextAttention):
++    """Shared cross-state weights, independent paged KV per recurrence call."""
++
++    def __init__(self, config, level, cache_config, prefix):
++        cache_layout = copy.copy(config)
++        cache_layout.num_layers_per_stack += 1
++        super().__init__(
++            cache_layout, 0, level, cache_config=cache_config, prefix=prefix,
++            recurrence_steps=recurrence_steps(config, level),
++            attention_cls=PrefillPrefixLMAttention,
++            cache_prefix=prefix.split(f".{level}_module", 1)[0] + ".recurrence.layers",
++        )
++        del self.gqkv_proj
++        width = self.total_num_heads * self.head_dim
++        for name in ("gate_query", "key_value"):
++            setattr(self, name, MergedColumnParallelLinear(
++                self.hidden_size, [width, width], bias=config.attention_bias,
++                prefix=f"{prefix}.{name}",
++            ))
++        self.input_norm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps, has_weight=False)
++
++    def forward(self, positions, receiver, source, current_step):
++        gate_query, _ = self.gate_query(self.input_norm(receiver))
++        key_value, _ = self.key_value(self.input_norm(source))
++        gate, query = gate_query.split(self.q_size, dim=-1)
++        key, value = key_value.split(self.kv_size, dim=-1)
++        query, key = self.rotary_emb(positions, query, key)
++        attended = self.attn_per_step[str(current_step)](query, key, value)
++        output, _ = self.o_proj(torch.sigmoid(gate) * attended)
++        return output
++
++
 +class Mimir2Layer(nn.Module):
 +    def __init__(self, config, level, expert, index, cache_config, prefix):
 +        super().__init__()
++        cache_layout = copy.copy(config)
++        cross = int(getattr(config, "recurrent_cross_attention", False))
++        cache_layout.num_layers_per_stack += cross
 +        self.self_attn = Mimir2SparseAttention(
-+            config,
-+            index,
++            cache_layout,
++            index + cross,
 +            level,
 +            cache_config=cache_config,
 +            prefix=f"{prefix}.self_attn",
@@ -948,6 +984,11 @@ index 0000000000..081733b318
 +                config, level, vllm_config.cache_config, f"{prefix}.{level}_module"
 +            )
 +            setattr(self, f"{level}_module", stack)
++            if getattr(config, "recurrent_cross_attention", False):
++                stack.cross_injection = Mimir2CrossAttention(
++                    config, level, vllm_config.cache_config,
++                    f"{prefix}.{level}_module.cross_injection",
++                )
 +            if config.gates_enabled:
 +                count = config.H_cycles * (config.L_cycles if level == "L" else 1)
 +                stack.invocation_gates = nn.ModuleList(
@@ -980,7 +1021,9 @@ index 0000000000..081733b318
 +    def embed_input_ids(self, input_ids):
 +        return self.embed_tokens(input_ids) * self.embedding_scale
 +
-+    def _injection(self, stack, invocation, hidden, injection):
++    def _injection(self, stack, invocation, hidden, injection, positions=None, step=None):
++        if getattr(self.config, "recurrent_cross_attention", False):
++            return stack.cross_injection(positions, hidden, injection, step)
 +        if not self.config.gates_enabled:
 +            return injection
 +        return stack.invocation_gates[invocation](hidden, injection, self.gate_alpha)
@@ -1060,6 +1103,7 @@ index 0000000000..081733b318
 +                        h * self.config.L_cycles + low_cycle,
 +                        previous,
 +                        high,
++                        positions=positions, step=step,
 +                    )
 +                    if routes is None:
 +                        candidate = expert(positions, combined, step)
@@ -1096,7 +1140,7 @@ index 0000000000..081733b318
 +            if "H" in memories:
 +                high = self.H_module.memory.read_state(memories["H"])
 +            high = self.H_module(
-+                positions, high + self._injection(self.H_module, h, high, low), step
++                positions, high + self._injection(self.H_module, h, high, low, positions=positions, step=step), step
 +            )
 +            step += 1
 +            if "H" in memories:
@@ -1122,7 +1166,13 @@ index 0000000000..081733b318
 +            if attention
 +            else ("gate_proj", "up_proj")
 +        )
-+        if projection in layout:
++        if ".cross_injection." in name and projection in ("gate_proj", "q_proj", "k_proj", "v_proj"):
++            layout = ("gate_proj", "q_proj") if projection in ("gate_proj", "q_proj") else ("k_proj", "v_proj")
++            parts[-2] = "gate_query" if projection in ("gate_proj", "q_proj") else "key_value"
++            packed_name = ".".join(parts)
++            entry = groups.setdefault(packed_name, ({}, layout))
++            entry[0][projection] = tensor
++        elif projection in layout:
 +            parts[-2] = "gqkv_proj" if attention else "gate_up_proj"
 +            packed_name = ".".join(parts).replace(".attn.", ".self_attn.")
 +            entry = groups.setdefault(packed_name, ({}, layout))

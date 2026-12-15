@@ -3,14 +3,14 @@
     "url": "https://github.com/huggingface/transformers.git",
     "revision": "4c414256ddce7b3c896cb624d55d1299ad963d20",
     "patch": "patches/transformers.patch",
-    "patch_sha256": "5acadda51b5d0b50a0478c2ba849fbf33c076fefdfbdbdfb9ed0376de5871473",
+    "patch_sha256": "8c39916ac143ce8e69061fc6dff2f2a9aade030265d085c9573a1790799f0384",
     "routing_balance_update": "2026-10-22: optional selection-only sigmoid routing bias; frozen inference state"
   },
   "vllm": {
     "url": "https://github.com/vllm-project/vllm.git",
     "revision": "a46abb7ae68acc13a4fc5870db98619b3f97c6e0",
     "patch": "patches/vllm.patch",
-    "patch_sha256": "41a1863aefb447f23eea2e2383f86ccf46e66d46c6cf3a441fe11d3cdfb16f00",
+    "patch_sha256": "be1d1aec932d367a7c777426fe0b91006fb1fe2f260f8c8eb1874d47fadff746",
     "portability_changes": "Documentation paths use $MIMIR_DEPS; implementation hunks are unchanged.",
     "routing_balance_update": "2026-10-22: optional selection-only sigmoid routing bias; frozen inference state"
   }

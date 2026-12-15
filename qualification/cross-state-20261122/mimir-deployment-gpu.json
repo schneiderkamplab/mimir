@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "native_hf_parity": true,
+  "vllm_prefill_decode_parity": true,
+  "deployed_adapter_verified": true,
+  "serving_python": "$DEPLOYMENT_ROOT/python-bin",
+  "deployment": {
+    "root": "$DEPLOYMENT_ROOT",
+    "files": {
+      "python/transformers/models/mimir2/configuration_mimir2.py": "95d3f0024e8842bda5b0a942e9e76071bf4a1a9785263782519d5923d3e5aad8",
+      "python/transformers/models/mimir2/modeling_mimir2.py": "9dd4f9a0a837fed6ec974fd8fbee202cad12cbf8773e6430e426c04475c60c8b",
+      "python/vllm/model_executor/models/mimir2.py": "fb362cf40ba4d2a2d06639c0dc1a5690b6631b7c7fe32deafd94b7c7e22a15c1"
+    }
+  },
+  "gpu_result": {
+    "passed": true,
+    "requests": 3,
+    "decode_tokens": 12,
+    "max_logprob_error": 0.003932952880859375,
+    "cache_slots": 16,
+    "scope": "tiny BF16 TP1 eager prefill and cached decode; not production performance"
+  },
+  "mode": "BF16 TP1 eager FLASH_ATTN, no prefix cache/chunked prefill/async scheduling",
+  "production_owner_identities_preserved": true
+}
