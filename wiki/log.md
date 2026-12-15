@@ -1,6 +1,15 @@
 # Update log
 
+- 2026-12-15: Verified the [cross-state serving patches](pages/cross-state-serving.md)
+  against both pinned fork revisions and updated the bootstrap checksums.
+  The CPU run with freshly patched sources passed 377 tests and 28 subtests.
+  Three evaluation tests failed on a missing Inspect AI dependency. All seven
+  evaluation tests passed in an isolated rerun with locked dependencies,
+  covering all 380 tests across both runs. The uv 0.13.3 lock check passed.
+  GPU checks were not repeated.
+
 - 2026-12-15: Documented [agreement-free DFM15 reconstruction](pages/training-corpus-rebuild.md#dfm15-decontaminated-2026-12-15) and HF input inventory.
+- 2026-11-22: Completed opt-in [cross-state serving](pages/cross-state-serving.md) patches and both-node BF16 GPU parity; recorded isolated deployment and upstream experiment queueing.
 
 ## 2026-10-20
 
@@ -43,6 +52,38 @@ results and unrun GPU checks from current evidence.
 
 - 2026-10-22: Completed and released the three additional XXS runs: one baseline Muon, balanced MoE and balanced MoS. Verified 266 jobs, no holds, zero attempts and a live GPU-waiting coordinator. Full CPU suite: 309 tests/28 subtests; installed feature checks: 17 tests/12 subtests. Fixed periodic queue backup replacement and verified its failure path (12 scheduler tests); restarted only the owned idle coordinator to load the fix.
 
+- 2026-10-22: Fixed mixed-precision export inference: a BF16 recurrent initial-state parameter had caused FP32 EMA weights to reload as BF16. Export now uses lossless common persistent-state precision while preserving rotary buffer reconstruction and exact validation. Retried the real XXS default step-20000 export successfully on CPU; its 33 eval tasks remain pending GPU availability. Added mixed/uniform BF16 live/EMA regression tests and passed the isolated CPU continuation campaign.
+
+- 2026-10-22: Diagnosed XXS evaluation startup failures in FlashInfer's incomplete
+  CUDA compiler/header toolchain. Added isolated pinned bootstrap, explicit BF16,
+  n-gram synchronous scheduling and real generation qualification tooling. See
+  [evaluation evidence](pages/evaluation.md). Recorded final-window XXS training
+  comparisons separately from downstream scores.
+- 2026-10-23: Full evaluation rollout exposed and fixed Chat Completions transport,
+  null legacy-wrapper task arguments, missing HumanEval/IFEval dependencies and
+  the external PIQA data path. Five additional real client smoke tasks passed;
+  all repair holds released, failed attempts requeued, successful results kept.
+- 2026-10-23: Queued two fresh XXS/DFM15 Muon LR ablations (matrix multipliers
+  100 and 300), preserving auxiliary rates and all other training settings.
+  Added configurable extension recipes and live-setting inheritance regression.
+- 2026-10-23: Fixed repeated idle-coordinator exits caused by EuroEval's
+  FlashAttention import guard. Added isolated remote EuroEval execution, terminal
+  backend-exit handling and coordinator recovery after worker crashes. Requeued
+  affected attempts and restarted the single coordinator.
+- 2026-10-23: Removed fixed per-GPU queue imbalance with opt-in transactional
+  reassignment of pending TP=1 tasks; activated it for the XXS campaign and
+  launched native workers on four observed-idle GPUs. Seventeen tests passed.
+- 2026-10-28: Re-read completed XXS logs and extracted successful downstream
+  task headers. Muon ×100 reverses the initial training-loss interpretation;
+  downstream evidence is mixed. Recorded scratch evidence separately from
+  untested continual-pretraining and H-stream/looped-recurrence hypotheses.
+- 2026-10-28: Added width-128 XXXS preset and scheduled four 50K DFM15 runs
+  (baseline, MoE, L MoS, Engram) using common Muon ×100. Added generic recipe
+  selection, explicit capacity tolerance and eight-way frozen-sample DROP
+  sharding; 19 targeted tests passed. Coordinator waits for unrelated GPUs.
+- 2026-10-29: At user request stopped XXXS baseline after validated step_10000,
+  prepared exact continuation and held all pending jobs. Kolibri was downloaded
+  and prepared only; user explicitly requested no launch.
 - 2026-11-02: Added tools/rebuild_corpus.py as the single Mimir Training Corpus 1.0 rebuild entry point: it drives the HRM-Text serial queue through published actions only (no sibling imports, no machine-specific default root), requires matched receipts per version, validates the sampled corpus against the V1 contract via mimir.corpus.validation, and writes a provenance receipt. Four CPU tests added and the real DFM9-lineage corpus validated (10 epochs, 2,428,697,540 rows, 202,238,551,523 tokens). See [Mimir Training Corpus 1.0 rebuild](pages/training-corpus-rebuild.md).
 - 2026-11-03: Rebuilt the MTC v1 plan as a fully self-contained Mimir build: MTCv1/ vendors the verified DFM1-8 serial rebuild machinery (27 scripts, 6 config locks, git bundles for era revisions 45a297f/a6549a8/038e9a5/cd88c93 + data_io 0483afe, derived dfm1 input lock, dfm3 fallback lock, 28 later-acquisition pins with 20 snapshot mappings, and an agreement manifest with DBC/Lex.dk digests); tools/build_mtc_v1.py materializes a transient git repo from the bundles (zero code patches), composes the data/ overlay with read-only HRM-Text references, acquires ~0.70 TB of pinned HF inputs plus the two agreement datasets, drives the queue through generations 1-8 requiring matched receipts, and validates the DFM8 sample against the V1 contract. Superseded and removed tools/rebuild_corpus.py (it drove the HRM-Text queue and only covered gens 7-9). Six CPU tests pass; see [MTC v1 rebuild](pages/training-corpus-rebuild.md).
 
@@ -98,3 +139,5 @@ results and unrun GPU checks from current evidence.
 - 2026-11-14: All three direct MTC recipes verified: v1/DFM8 29 files, v1.5/DFM11 41, v1.8/DFM15 13. Completed v1.8 signed-header recovery and native-policy structural validation; prepared separate recipe/provenance commits with converted caches and build artifacts excluded. See [corpus rebuild](pages/training-corpus-rebuild.md).
 
 - 2026-11-14: Migrated 542 GB of HF inputs into verified Mimir-owned storage, then deleted both redundant rebuild trees after metadata archival. Post-deletion checks passed for 83 final arrays and 38,158 input views; approximately 28.8 TiB additional filesystem free space observed. See [corpus rebuild](pages/training-corpus-rebuild.md).
+
+- 2026-11-22: Added cross-state Transformers/vLLM adapter design and focused CPU qualification; full regression/GPU checks pending.

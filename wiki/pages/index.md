@@ -9,4 +9,8 @@
 - [Validation and remaining qualification](validation.md)
 - [XXS DFM15 ablation preparation](xxs-dfm15-ablation.md)
 - [Auxiliary-loss-free routing balance](aux-loss-free-routing.md)
+- [Architecture experiment findings](architecture-findings.md)
+- [XXXS DFM15 50K campaign](xxxs-dfm15-ablation.md)
 * [Mimir Training Corpus 1.0 rebuild](training-corpus-rebuild.md) - One entry point that drives the HF-only serial rebuild queue and validates the corpus.
+
+- [Cross-state serving](cross-state-serving.md) — Opt-in Transformers/vLLM adapters and qualification.
