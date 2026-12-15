@@ -81,3 +81,26 @@ def test_confirmed_direct_backend_oom_retries_with_lower_concurrency(tmp_path,mo
     row=store.rows()[0]
     assert row['state']=='pending'
     assert json.loads(row['config'])['controls']['max_connections']==4
+
+
+def test_backend_exit_is_terminal_and_does_not_strand_training(tmp_path,monkeypatch):
+    from mimir.scheduling import worker
+    store=Store(tmp_path/'queue.db')
+    store.add('eval','eval',{'resources':['gpu:0']})
+    store.add('train','train',{'resources':['gpu:0']},[('eval','terminal')])
+    def backend_exit(*args,**kwargs):raise SystemExit(1)
+    monkeypatch.setattr(worker,'execute',backend_exit)
+    assert worker.run_one(store,tmp_path/'attempts')
+    assert store.rows()[0]['state']=='failed'
+    assert store.claim()['id']=='train'
+
+
+def test_priority_preserves_dependencies_and_active_snapshots(tmp_path):
+    store=Store(tmp_path/'queue.sqlite')
+    store.add('other','eval',{'priority':0})
+    store.add('english','eval',{'priority':100})
+    store.add('german','eval',{'priority':100},[('english','terminal')])
+    first=store.claim();assert first['id']=='english'
+    assert store.claim()['id']=='other'
+    store.finish(first['owner'],True,{})
+    assert store.claim()['id']=='german'

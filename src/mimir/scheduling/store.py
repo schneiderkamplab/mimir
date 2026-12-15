@@ -81,7 +81,7 @@ class Store:
         with self.transaction() as db:
             db.execute('UPDATE jobs SET held=? WHERE id=?', (int(value), identity))
 
-    def claim(self, ttl=120, predicate=None):
+    def claim(self, ttl=120, predicate=None, configure=None):
         if ttl <= 0: raise ValueError('Positive lease duration required')
         with self.transaction() as db:
             # Propagate failed prerequisites; terminal handoffs remain runnable.
@@ -94,18 +94,21 @@ class Store:
               (SELECT 1 FROM dependencies d JOIN jobs p ON p.id=d.dependency WHERE d.job=j.id AND
                ((d.policy='success' AND p.state!='succeeded') OR
                 (d.policy='terminal' AND p.state NOT IN ('succeeded','failed','cancelled','blocked'))))
-              ORDER BY created,id""").fetchall()
+              ORDER BY COALESCE(json_extract(j.config,'$.priority'),0) DESC,created,id""").fetchall()
             for row in candidates:
-                config = json.loads(row['config']); resources = sorted(set(config.get('resources', [])))
+                config = json.loads(row['config'])
                 if predicate is not None and not predicate(dict(row) | {'config': config}):continue
+                if configure is not None:config=configure(config)
+                resources = sorted(set(config.get('resources', [])))
                 if any(db.execute('SELECT 1 FROM resources WHERE name=?', (r,)).fetchone() for r in resources):continue
                 token = uuid.uuid4().hex; now = time.time(); number = row['attempt'] + 1
                 import os, psutil
                 identity=json.dumps({'pid':os.getpid(),'created':psutil.Process().create_time()})
-                db.execute("UPDATE jobs SET state='running',owner=?,lease=?,attempt=?,worker_identity=? WHERE id=?",
-                           (token, now + ttl, number, identity, row['id']))
+                snapshot=json.dumps(config,allow_nan=False)
+                db.execute("UPDATE jobs SET state='running',owner=?,lease=?,attempt=?,worker_identity=?,config=? WHERE id=?",
+                           (token, now + ttl, number, identity, snapshot, row['id']))
                 db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?)',
-                           (token, row['id'], number, row['config'], now, None, 'running', None))
+                           (token, row['id'], number, snapshot, now, None, 'running', None))
                 db.executemany('INSERT INTO resources VALUES(?,?)', [(r, token) for r in resources])
                 return dict(row) | {'owner': token, 'attempt': number, 'config': config}
         return None

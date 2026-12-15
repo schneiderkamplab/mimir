@@ -67,6 +67,7 @@ def run(database, gpus, poll=30, quiet_polls=3):
         try:
             recover_abandoned(store, database.parent/'attempts')
             while True:
+                recover_abandoned(store, database.parent/'attempts')
                 rows = store.rows()
                 if not any(r['state'] in ('pending','running') for r in rows):
                     write_record(status, {'state':'complete','pid':os.getpid(),'time':time.time()})
@@ -92,13 +93,35 @@ def run(database, gpus, poll=30, quiet_polls=3):
                         '--eval-worker'], env=os.environ | {'CUDA_VISIBLE_DEVICES':gpu}) for gpu in gpus]
                     codes = [child.wait() for child in children]
                     if any(codes):
-                        raise RuntimeError('Evaluation worker exited unexpectedly; inspect runner log')
+                        warnings.warn(f'Evaluation workers exited with codes {codes}; recovering dead owners and continuing', RuntimeWarning)
+                        recover_abandoned(store, database.parent/'attempts')
                     refresh_backup(store)
                     stable = 0
                     # Pending user holds remain authoritative; no automatic release.
                 time.sleep(poll)
         finally:
             pool.close()
+
+
+def eligible_on_gpu(job, gpu):
+    if job['kind']!='eval':return False
+    config=job['config'];assigned=config.get('server',{}).get('gpus','')
+    return assigned==gpu or (config.get('allow_gpu_reassignment',False) and assigned.isdigit())
+
+
+def assign_gpu(config, gpu):
+    """Rebind a pending TP=1 job inside the claim transaction."""
+    old=config['server']['gpus']
+    if old==gpu:return config
+    if not config.get('allow_gpu_reassignment') or not old.isdigit() or not gpu.isdigit():
+        raise ValueError('Only explicitly movable TP=1 jobs can change GPU')
+    resources=config.get('resources',[])
+    if any(r.startswith('gpu:') and r!=f'gpu:{old}' for r in resources):
+        raise ValueError('Cannot reassign a job reserving multiple GPUs')
+    config['server']['gpus']=gpu
+    config['server']['port']=config['server'].get('port',8000)-int(old)+int(gpu)
+    config['resources']=[r for r in resources if r!=f'gpu:{old}']+[f'gpu:{gpu}']
+    return config
 
 
 def evaluate_assigned(database, gpu):
@@ -116,7 +139,8 @@ def evaluate_assigned(database, gpu):
                 time.sleep(30)
                 continue
             if not run_one(store, database.parent/'attempts', pool,
-                    predicate=lambda j: j['kind']=='eval' and j['config'].get('server',{}).get('gpus')==gpu):
+                    predicate=lambda j: eligible_on_gpu(j,gpu),
+                    configure=lambda config: assign_gpu(config,gpu)):
                 return
     finally:
         pool.close()

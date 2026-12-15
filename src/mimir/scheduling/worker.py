@@ -62,8 +62,8 @@ def execute(job, output, server_pool=None):
     return {'returncode':code,'stderr':str(output/'stderr.log')}
 
 
-def run_one(store, output, server_pool=None, predicate=None):
-    job=store.claim(predicate=predicate)
+def run_one(store, output, server_pool=None, predicate=None, configure=None):
+    job=store.claim(predicate=predicate,configure=configure)
     if not job:return False
     if server_pool is not None and job['kind']=='train':server_pool.close()
     from mimir.evaluation.metrics import write_record
@@ -82,9 +82,10 @@ def run_one(store, output, server_pool=None, predicate=None):
         oom=not success and any(marker in stderr for marker in ('torch.OutOfMemoryError','CUDA out of memory'))
         # Commands are not blindly retried on OOM: only clients with effective controls qualify.
         store.finish(job['owner'],success,result,oom=oom and job['kind']=='eval')
-    except Exception as exc:
+    except (Exception, SystemExit) as exc:
         from mimir.evaluation.clients import BackendOOM
-        store.finish(job['owner'],False,{'error':str(exc),'type':type(exc).__name__},
+        message=f'Backend attempted to exit the worker (code {exc.code}); inspect worker log' if isinstance(exc,SystemExit) else str(exc)
+        store.finish(job['owner'],False,{'error':message,'type':type(exc).__name__},
                      transient=isinstance(exc,(ConnectionError,TimeoutError)),
                      oom=isinstance(exc,BackendOOM) and job['kind']=='eval')
     finally:stop.set();thread.join()
