@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import pytest
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -20,12 +21,13 @@ def test_held_plan_import_cannot_execute(tmp_path):
     assert row['held'] and row['state'] == 'pending' and row['attempt'] == 0
 
 
-def test_prepared_campaign_capacity_and_handoffs(tmp_path, monkeypatch):
+@pytest.mark.parametrize("recipe_name", ["xxs-dfm15-20k", "xxxs-dfm15-50k"])
+def test_prepared_campaign_capacity_and_handoffs(tmp_path, monkeypatch, recipe_name):
     spec = importlib.util.spec_from_file_location('prepare_ablation', Path(__file__).parents[1]/'tools/prepare_xxs_ablation.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, 'inspect_data', lambda _: {'metadata': {
-        'total_length': 4_000_000_000, 'tokenizer_info': {'vocab_size': 256}, 'max_seq_len': 17}})
+        'total_length': 10_000_000_000, 'tokenizer_info': {'vocab_size': 256}, 'max_seq_len': 17}})
     from tokenizers import Tokenizer
     from tokenizers.models import WordLevel
     from transformers import PreTrainedTokenizerFast
@@ -35,14 +37,23 @@ def test_prepared_campaign_capacity_and_handoffs(tmp_path, monkeypatch):
     template = tmp_path/'template.jinja'
     template.write_text("{% for message in messages %}{{ message['content'] }}{% endfor %}")
     output = module.prepare(tmp_path/'prepared', tmp_path/'data', tokenizer, template,
-                            eval_steps=[5000, 20000], database=tmp_path/'queue.sqlite')
+                            eval_steps=[5000, 20000 if recipe_name=='xxs-dfm15-20k' else 50000], database=tmp_path/'queue.sqlite',
+                            recipe_path=Path(__file__).parents[1]/'campaigns'/recipe_name/'recipe.json')
     jobs = json.loads((output/'plan.json').read_text())['jobs']
     assert len({j['id'] for j in jobs}) == len(jobs)
     assert all(j['held'] for j in jobs)
     assert Store(tmp_path/'queue.sqlite').claim() is None
     counts = json.loads((output/'parameters.json').read_text())
-    assert {k: v['capacity'] for k,v in counts.items()} == {
-        'default': 5505024, 'engram': 11010048, 'moe': 10816524, 'mos': 11010819}
+    expected_counts=({'default':5505024,'engram':11010048,'moe':10816524,'mos':11010819}
+        if recipe_name=='xxs-dfm15-20k' else {'default':1671168,'engram':3342336,'moe':3442188,'mos':3342723})
+    assert {k:v['capacity'] for k,v in counts.items()}==expected_counts
+    if recipe_name=='xxxs-dfm15-50k':
+        shards=[json.loads(p.read_text())['tasks'][0] for p in (output/'suites').glob('*drop_shard*.json')]
+        assert len(shards)==8
+        ids=[i for t in shards for i in t['sample_ids']]
+        assert len(ids)==len(set(ids))==9535
+        merges=[j for j in jobs if j['kind']=='merge' and 'inspect_evals-drop' in j['config']['expected']]
+        assert all(j['config']['expected']['inspect_evals-drop']['samples']==9535 for j in merges)
     for job in jobs:
         if job['kind'] == 'train':
             assert all(d['policy'] == 'terminal' for d in job['depends'] if not d['id'].endswith('.train'))

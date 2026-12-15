@@ -1,0 +1,30 @@
+{
+  "default": {
+    "capacity": 1671168,
+    "token_embedding_and_lm_head": 67108864,
+    "total": 68780032,
+    "ratio_to_default": 1.0,
+    "difference_from_double_percent": -50.0
+  },
+  "moe": {
+    "capacity": 3442188,
+    "token_embedding_and_lm_head": 67108864,
+    "total": 70551052,
+    "ratio_to_default": 2.059749827665441,
+    "difference_from_double_percent": 2.987491383272056
+  },
+  "mos": {
+    "capacity": 3342723,
+    "token_embedding_and_lm_head": 67108864,
+    "total": 70451587,
+    "ratio_to_default": 2.000231574563419,
+    "difference_from_double_percent": 0.01157872817094674
+  },
+  "engram": {
+    "capacity": 3342336,
+    "token_embedding_and_lm_head": 67108864,
+    "total": 70451200,
+    "ratio_to_default": 2.0,
+    "difference_from_double_percent": 0.0
+  }
+}

@@ -1,0 +1,2361 @@
+{
+  "moe_balanced": {
+    "training_mean_loss": 2.5937040770053863,
+    "logged_batches": 200,
+    "eval": {
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.29270971904075455,
+            "mcc": 0.011557553150980773
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "mcc": -0.01033433124597869
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.004820016954468414,
+            "stderr": 0.0005869506406780031
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0007317570196594168,
+            "stderr": 8.515458118131656e-05
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.08317929759704251,
+            "prompt_strict_stderr": 0.01188373476400857,
+            "prompt_loose_acc": 0.08687615526802218,
+            "prompt_loose_stderr": 0.012120436438929382,
+            "inst_strict_acc": 0.2128146453089245,
+            "inst_strict_stderr": 0.013181850149625644,
+            "inst_loose_acc": 0.21739130434782608,
+            "inst_loose_stderr": 0.013311047141404323,
+            "final_acc": 0.15006535063045381,
+            "final_stderr": 0.011166759435492073
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.5740740740740741
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.01
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0005698005698005698,
+            "stderr": 0.00040285243181763323
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.5408256880733945
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0008547008547008547,
+            "stderr": 0.0004933211210310697
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0112
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.01819560272934041,
+            "stderr": 0.0036816118940738527
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.14164707928715967
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.016611283499544282
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.0837128096820805
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.08041163942623278
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.004735595895816891,
+            "stderr": 0.0019294774209492403
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.006207656004195071,
+            "stderr": 0.00043754182926278713
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.25550341296928325
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0014236902050113896,
+            "stderr": 0.0006363308270468822
+          }
+        }
+      ]
+    }
+  },
+  "mos_balanced": {
+    "training_mean_loss": 2.6768115293979644,
+    "logged_batches": 200,
+    "eval": {
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.46296296296296297
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0049382716049382715,
+            "accuracy": 0.0028653295128939827,
+            "mcc": 0.02874698217614736
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.024653066097895873,
+            "mcc": -0.004517314166605848
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.005847129995641699,
+            "stderr": 0.0007471594075806763
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0008101212694568365,
+            "stderr": 9.476786499856787e-05
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.08872458410351201,
+            "prompt_strict_stderr": 0.01223629484885413,
+            "prompt_loose_acc": 0.09796672828096119,
+            "prompt_loose_stderr": 0.012792449192922035,
+            "inst_strict_acc": 0.2048054919908467,
+            "inst_strict_stderr": 0.013123980726547387,
+            "inst_loose_acc": 0.2128146453089245,
+            "inst_loose_stderr": 0.013551428736484714,
+            "final_acc": 0.15107786242106108,
+            "final_stderr": 0.01146054556905465
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0005698005698005698,
+            "stderr": 0.0004028524318176331
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0002847380410022779,
+            "stderr": 0.0002847380410022779
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.004762454116413214,
+            "stderr": 0.0003384739264936724
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.006065200909780136,
+            "stderr": 0.0021386703014604934
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.24835039817974972
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.5284403669724771
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.008
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0015785319652722968,
+            "stderr": 0.001115749736284126
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0002849002849002849,
+            "stderr": 0.0002849002849002849
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0088
+          }
+        }
+      ]
+    }
+  },
+  "mos": {
+    "training_mean_loss": 2.6796857368946077,
+    "logged_batches": 200,
+    "eval": {
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0007892659826361484,
+            "stderr": 0.0007892659826361484
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.5142201834862385
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0005698005698005698,
+            "stderr": 0.00040285243181763323
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.01288855193328279,
+            "stderr": 0.003106901266499603
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.24142491467576796
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.17919098108502124
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.02133459763012604
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.10240152181845706
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.1022190659607896
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0144
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0112
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.0068463555322496065,
+            "stderr": 0.00032750502362249455
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.004831336103485918,
+            "stderr": 0.0006933138326899199
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0006462715394699998,
+            "stderr": 8.587306281727944e-05
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.5185185185185185
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.10351201478743069,
+            "prompt_strict_stderr": 0.013109035446484245,
+            "prompt_loose_acc": 0.10905730129390019,
+            "prompt_loose_stderr": 0.013413909746312099,
+            "inst_strict_acc": 0.2139588100686499,
+            "inst_strict_stderr": 0.013190859925754993,
+            "inst_loose_acc": 0.2231121281464531,
+            "inst_loose_stderr": 0.013492636847202545,
+            "final_acc": 0.16241006357410848,
+            "final_stderr": 0.011996633638013857
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.16936723117107888,
+            "mcc": -0.015821107949058465
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "mcc": -0.010257183568427869
+          }
+        }
+      ]
+    }
+  },
+  "muon": {
+    "training_mean_loss": 3.6295037961006162,
+    "logged_batches": 200,
+    "eval": {
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.07948243992606285,
+            "prompt_strict_stderr": 0.011640047542656398,
+            "prompt_loose_acc": 0.09057301293900184,
+            "prompt_loose_stderr": 0.012350554213547069,
+            "inst_strict_acc": 0.19336384439359267,
+            "inst_strict_stderr": 0.013164475967385828,
+            "inst_loose_acc": 0.20709382151029748,
+            "inst_loose_stderr": 0.013710900037599328,
+            "final_acc": 0.1426282796922387,
+            "final_stderr": 0.011159492804205633
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.003958826034627797,
+            "stderr": 0.0005330411940683227
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.000597405531923383,
+            "stderr": 7.741402570948733e-05
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0016460905349794238,
+            "accuracy": 0.0009551098376313276,
+            "mcc": -0.0056745642361828086
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.2022921253574728,
+            "mcc": -0.005309318732018988
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.5092592592592593
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0015785319652722968,
+            "stderr": 0.001115749736284126
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.02
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.24024459613196808
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.009031987414787624,
+            "stderr": 0.00042009884858464086
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0268
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.008339651250947688,
+            "stderr": 0.0025049422268605607
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.1295518332632821
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.014888697059101933
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.07752371210758142
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.07486974831739959
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.539908256880734
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "engram": {
+    "training_mean_loss": 2.584911493062973,
+    "logged_batches": 200,
+    "eval": {
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0008542141230068337,
+            "stderr": 0.0004930402665358815
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0096
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0017094017094017094,
+            "stderr": 0.0006973629551749836
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0008547008547008547,
+            "stderr": 0.0004933211210310697
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.5157492354740061
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0008547008547008547,
+            "stderr": 0.0004933211210310698
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.22696245733788395
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0031570639305445935,
+            "stderr": 0.0015766605574237408
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.23924834106208853
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.031603928005599545
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.14634032713907852
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.18167741016388522
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.004286313581541689,
+            "stderr": 0.0004518737463636079
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0076
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.009855951478392721,
+            "stderr": 0.0027210765770416404
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.5092592592592593
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0023391812865497076,
+            "accuracy": 0.0009551098376313276,
+            "mcc": -0.0020845338010467463
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.08687615526802218,
+            "prompt_strict_stderr": 0.012120436438929382,
+            "prompt_loose_acc": 0.09611829944547134,
+            "prompt_loose_stderr": 0.01268416714715648,
+            "inst_strict_acc": 0.19794050343249428,
+            "inst_strict_stderr": 0.012298262543681784,
+            "inst_loose_acc": 0.21739130434782608,
+            "inst_loose_stderr": 0.012697142796387308,
+            "final_acc": 0.14958156562345346,
+            "final_stderr": 0.011024306569560716
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0043405076239757786,
+            "stderr": 0.0006280873642215753
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0006326713302005323,
+            "stderr": 8.843760276638202e-05
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.2171392991601506,
+            "mcc": 0.0046618059331703
+          }
+        }
+      ]
+    }
+  },
+  "moe": {
+    "training_mean_loss": 2.5847362947463988,
+    "logged_batches": 200,
+    "eval": {
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.006525826579119004,
+            "stderr": 0.0007476344849625884
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0009272044934190693,
+            "stderr": 9.827999353013558e-05
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.09242144177449169,
+            "prompt_strict_stderr": 0.012463258511767323,
+            "prompt_loose_acc": 0.09242144177449169,
+            "prompt_loose_stderr": 0.012463258511767323,
+            "inst_strict_acc": 0.2128146453089245,
+            "inst_strict_stderr": 0.013058554590488295,
+            "inst_loose_acc": 0.2139588100686499,
+            "inst_loose_stderr": 0.013219496791053584,
+            "final_acc": 0.15290408473163944,
+            "final_stderr": 0.011493099111982303
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.4351851851851852
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.13485281749369218,
+            "mcc": 0.01713652543617852
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.002355712603062426,
+            "accuracy": 0.0009551098376313276,
+            "mcc": 0.019666078117347507
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0011396011396011395,
+            "stderr": 0.0005695569438064784
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0005694760820045558,
+            "stderr": 0.0004026230496826272
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.008339651250947688,
+            "stderr": 0.002504942226860561
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0005698005698005698,
+            "stderr": 0.0004028524318176331
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.004452018877818564,
+            "stderr": 0.00030342016043499216
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.2568970420932878
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0088
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.003946329913180742,
+            "stderr": 0.0017620621072998233
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.1841704777792921
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.0247014609826664
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.11013696792789712
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.10293683993669843
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0005698005698005698,
+            "stderr": 0.00040285243181763307
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0056
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.531651376146789
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "default": {
+    "training_mean_loss": 2.606313565969467,
+    "logged_batches": 200,
+    "eval": {
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.004806741202614196,
+            "stderr": 0.0006017673743917841
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0007005319643970323,
+            "stderr": 8.32117130753824e-05
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.12754158964879853,
+            "prompt_strict_stderr": 0.014354940597336746,
+            "prompt_loose_acc": 0.12939001848428835,
+            "prompt_loose_stderr": 0.014443263302194753,
+            "inst_strict_acc": 0.2379862700228833,
+            "inst_strict_stderr": 0.014161076800202095,
+            "inst_loose_acc": 0.2437070938215103,
+            "inst_loose_stderr": 0.014115486588517958,
+            "final_acc": 0.1846562429943701,
+            "final_stderr": 0.013095142831815005
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.11511235541147867,
+            "mcc": -0.007631979950911381
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "mcc": 0.0
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.5462962962962963
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.014
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.22973549488054607
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0036
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "govreport_summarization": [
+        {
+          "scorer": "rouge1",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.03857414029936103
+          }
+        },
+        {
+          "scorer": "rouge2",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.0016113560589361019
+          }
+        },
+        {
+          "scorer": "rougeL",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.034317014769375896
+          }
+        },
+        {
+          "scorer": "chrf",
+          "samples": 973,
+          "metrics": {
+            "mean": 0.012122762874408758
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0002849002849002849,
+            "stderr": 0.0002849002849002849
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-drop": [
+        {
+          "scorer": "f1",
+          "samples": 9535,
+          "metrics": {
+            "mean": 0.01889355007865758,
+            "stderr": 0.0013165086227053995
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk0": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "boolq_5shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 3270,
+          "metrics": {
+            "accuracy": 0.504434250764526
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.006823351023502654,
+            "stderr": 0.002267537102254492
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0002849002849002849,
+            "stderr": 0.0002849002849002849
+          }
+        }
+      ]
+    }
+  },
+  "muon_lr100": {
+    "training_mean_loss": 2.34397004365921,
+    "logged_batches": 200,
+    "eval": {
+      "hellaswag_ie_fmt_chunk1": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk7": [
+        {
+          "scorer": "choice",
+          "samples": 1257,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk1_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-gsm8k": [
+        {
+          "scorer": "match",
+          "samples": 1319,
+          "metrics": {
+            "accuracy": 0.00530705079605762,
+            "stderr": 0.0020013057209480275
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk6": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "mmlu_5shot_chunk3_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3512,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "inspect_evals-winogrande": [
+        {
+          "scorer": "choice",
+          "samples": 1267,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk2": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "math_ie_chunk0": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0004
+          }
+        }
+      ],
+      "math_ie_chunk1": [
+        {
+          "scorer": "math_ie_scorer",
+          "samples": 2500,
+          "metrics": {
+            "accuracy": 0.0012
+          }
+        }
+      ],
+      "mmlu_5shot_chunk0_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk5": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk4": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "arc_25shot": [
+        {
+          "scorer": "mcq_scorer",
+          "samples": 1172,
+          "metrics": {
+            "accuracy": 0.24714163822525595
+          }
+        }
+      ],
+      "mmlu_5shot_chunk2_nothink": [
+        {
+          "scorer": "choice",
+          "samples": 3510,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "hellaswag_ie_fmt_chunk3": [
+        {
+          "scorer": "choice",
+          "samples": 1255,
+          "metrics": {
+            "accuracy": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "piqa": [
+        {
+          "scorer": "piqa_scorer",
+          "samples": 108,
+          "metrics": {
+            "accuracy": 0.3888888888888889
+          }
+        }
+      ],
+      "dala": [
+        {
+          "scorer": "linguistic-acceptability",
+          "samples": 2048,
+          "metrics": {
+            "macro_f1": 0.000975609756097561,
+            "mcc": 0.01105124184256338
+          }
+        }
+      ],
+      "gec_dala": [
+        {
+          "scorer": "exact_match",
+          "samples": 1024,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        }
+      ],
+      "daisy": [
+        {
+          "scorer": "exact_match",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0,
+            "stderr": 0.0
+          }
+        },
+        {
+          "scorer": "f1",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.0012098069375543953,
+            "stderr": 0.0002607375974813896
+          }
+        },
+        {
+          "scorer": "bleu",
+          "samples": 592,
+          "metrics": {
+            "mean": 0.00019845425753819553,
+            "stderr": 4.27006279032199e-05
+          }
+        }
+      ],
+      "angry_tweets": [
+        {
+          "scorer": "sentiment",
+          "samples": 1047,
+          "metrics": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0,
+            "mcc": -0.007249456247179081
+          }
+        }
+      ],
+      "ifeval_da": [
+        {
+          "scorer": "instruction_following",
+          "samples": 541,
+          "metrics": {
+            "prompt_strict_acc": 0.09981515711645102,
+            "prompt_strict_stderr": 0.012899331846482735,
+            "prompt_loose_acc": 0.12939001848428835,
+            "prompt_loose_stderr": 0.014443263302194753,
+            "inst_strict_acc": 0.2116704805491991,
+            "inst_strict_stderr": 0.013160179132401188,
+            "inst_loose_acc": 0.2425629290617849,
+            "inst_loose_stderr": 0.014347961991682815,
+            "final_acc": 0.17085964630293085,
+            "final_stderr": 0.012108343136969539
+          }
+        }
+      ]
+    }
+  }
+}

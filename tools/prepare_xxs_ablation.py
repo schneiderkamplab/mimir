@@ -1,5 +1,6 @@
 """Prepare held native Mimir jobs. This module never executes campaign jobs."""
 import argparse
+import copy
 from dataclasses import fields
 import hashlib
 import json
@@ -63,14 +64,15 @@ def count_parameters(arch):
     return {'capacity': total-excluded, 'token_embedding_and_lm_head': excluded, 'total': total}
 
 
-def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, database=None):
+def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, database=None, recipe_path=None):
     output, data, tokenizer, template = map(lambda p: Path(p).absolute(), (output,data,tokenizer,template))
     if output.exists():
         raise FileExistsError('Use a fresh preparation directory')
-    recipe = json.loads(RECIPE.read_text())
+    recipe_path=Path(recipe_path) if recipe_path else RECIPE
+    recipe = json.loads(recipe_path.read_text())
     eval_steps = sorted(set(eval_steps or recipe['default_eval_steps']))
     if not eval_steps or eval_steps[-1] != recipe['steps'] or any(s < 1 or s > recipe['steps'] or s%5000 for s in eval_steps):
-        raise ValueError('Evaluation steps must be 5K boundaries including final 20K')
+        raise ValueError('Evaluation steps must be 5K boundaries including the final training step')
     gpu_ids = [] if gpus is None else gpus.split(',')
     if gpus is not None and (not gpu_ids or any(not x.isdigit() for x in gpu_ids) or len(set(gpu_ids)) != len(gpu_ids)):
         raise ValueError('GPU assignment must be distinct numeric indices')
@@ -140,7 +142,19 @@ def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, da
                 source=REPO/'src/mimir/evaluation/suites'/f'{suite_name}.json'
                 protocol=json.loads(source.read_text())
                 inputs, expected, suite_evals = [], {}, []
-                for task in protocol['tasks']:
+                tasks=[]
+                for original in protocol['tasks']:
+                    shards=recipe.get('eval_shards',{}).get(original['id'],1)
+                    if shards==1:tasks.append(original);continue
+                    ids=original.get('sample_ids')
+                    if not ids or shards<1:raise ValueError('Sharding requires explicit frozen sample IDs')
+                    for shard in range(shards):
+                        task=copy.deepcopy(original)
+                        task['id']=original['id']+f'_shard{shard}'
+                        task['aggregate_task']=original.get('aggregate_task',original['id'])
+                        task['sample_ids']=ids[shard::shards]
+                        tasks.append(task)
+                for task in tasks:
                     task_id=task['id']; eval_id=identity+'.'+suite_name+'.'+task_id
                     suite_path=output/'suites'/f'{suite_name}.{task_id}.json'
                     write(suite_path, {'schema':1,'id':suite_name+'.'+task_id,'source_sha256':digest(source),'tasks':[task]})
@@ -149,11 +163,15 @@ def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, da
                     eval_index += 1
                     add(eval_id,'eval',{'evaluation':{'suite':str(suite_path),'model':str(exported),'output':str(result)},
                         'server':{'model':str(exported),'gpus':eval_gpu,'port':8100+int(eval_gpu or 0),'eager':False,'max_model_len':meta['max_seq_len']-1},
+                        'allow_gpu_reassignment':True,
                         'controls':{'max_connections':4},'resources':[f'gpu:{eval_gpu}'] if eval_gpu else resources},[(export_id,'success')])
                     current_evals.append(eval_id);suite_evals.append(eval_id)
                     if task['backend']=='inspect':
                         inputs.append(str(result/f'{task_id}.samples.jsonl'))
-                        expected[task.get('aggregate_task',task_id)]={'samples':len(task.get('sample_ids',[])) or task['samples'], 'passes':task['passes']}
+                        aggregate=task.get('aggregate_task',task_id)
+                        entry=expected.setdefault(aggregate,{'samples':0,'passes':task['passes']})
+                        if entry['passes']!=task['passes']:raise ValueError('Mismatched passes across shards')
+                        entry['samples']+=len(task.get('sample_ids',[])) or task['samples']
                 if inputs:
                     # Keep per-task metric records. Do not invent a scalar mean
                     # across different benchmarks or average nonlinear scores.
@@ -165,12 +183,13 @@ def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, da
     for name,c in counts.items():
         c['ratio_to_default']=c['capacity']/base
         c['difference_from_double_percent']=(c['capacity']/(2*base)-1)*100
-        if name!='default' and abs(c['difference_from_double_percent']) > 2:
-            raise ValueError(f'{name} is no longer within 2% of the doubling target')
+        tolerance=recipe.get('capacity_tolerance_percent',2)
+        if name!='default' and abs(c['difference_from_double_percent']) > tolerance:
+            raise ValueError(f'{name} is outside {tolerance}% of the doubling target')
     plan={'schema':1,'id':recipe['id'],'jobs':jobs}
     write(output/'plan.json',plan);write(output/'parameters.json',counts)
     if database is None:
-        database=Path(tempfile.mkdtemp(prefix='mimir-xxs-dfm15-20k-'))/'queue.sqlite'
+        database=Path(tempfile.mkdtemp(prefix=f'mimir-{recipe["id"]}-'))/'queue.sqlite'
     database=Path(database).absolute()
     if database.exists():raise FileExistsError(database)
     store=Store(database)
@@ -179,7 +198,7 @@ def prepare(output, data, tokenizer, template, *, gpus=None, eval_steps=None, da
     store.backup(output/'queue.backup.sqlite')
     rows=store.rows()
     assert all(r['state']=='pending' and r['held'] and r['attempt']==0 for r in rows)
-    write(output/'preparation.json',{'status':'prepared_not_started','recipe_sha256':digest(RECIPE),
+    write(output/'preparation.json',{'status':'prepared_not_started','recipe_sha256':digest(recipe_path),
         'database':str(database),'jobs':len(jobs),'held_jobs':len(rows),'attempts':0,'gpu_assignment':gpu_ids,
         'eval_steps':eval_steps,'steps_per_variant':recipe['steps'],'global_batch_tokens':196608,
         'token_budget_per_variant':recipe['steps']*196608,'python':py,
@@ -199,7 +218,8 @@ def main():
     parser.add_argument('--gpus',help='Optional future assignment; even bound jobs remain held')
     parser.add_argument('--eval-steps',type=int,nargs='+')
     parser.add_argument('--database',type=Path,help='Fresh path on local disk; default is a new directory under /tmp')
+    parser.add_argument('--recipe',type=Path)
     args=parser.parse_args()
-    print(prepare(args.output,args.data,args.tokenizer,args.template,gpus=args.gpus,eval_steps=args.eval_steps,database=args.database))
+    print(prepare(args.output,args.data,args.tokenizer,args.template,gpus=args.gpus,eval_steps=args.eval_steps,database=args.database,recipe_path=args.recipe))
 
 if __name__=='__main__':main()

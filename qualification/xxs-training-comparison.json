@@ -1,0 +1,41 @@
+{
+  "scope": "arithmetic means of 200 logged training batches at steps 19005..20000; not held-out evaluation",
+  "rows": [
+    {
+      "run": "default",
+      "logged_batches": 200,
+      "mean_training_loss": 2.606313565969467,
+      "mean_training_accuracy": 0.5591682326793671
+    },
+    {
+      "run": "engram",
+      "logged_batches": 200,
+      "mean_training_loss": 2.584911493062973,
+      "mean_training_accuracy": 0.5655113252997398
+    },
+    {
+      "run": "moe",
+      "logged_batches": 200,
+      "mean_training_loss": 2.5847362947463988,
+      "mean_training_accuracy": 0.5619204357266426
+    },
+    {
+      "run": "mos",
+      "logged_batches": 200,
+      "mean_training_loss": 2.6796857368946077,
+      "mean_training_accuracy": 0.5491407525539398
+    },
+    {
+      "run": "muon",
+      "logged_batches": 200,
+      "mean_training_loss": 3.6295037961006162,
+      "mean_training_accuracy": 0.38482302710413935
+    },
+    {
+      "run": "moe_balanced",
+      "logged_batches": 200,
+      "mean_training_loss": 2.5937040770053863,
+      "mean_training_accuracy": 0.5626639878749847
+    }
+  ]
+}

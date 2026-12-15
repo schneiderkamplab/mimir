@@ -32,3 +32,18 @@ def test_append_three_runs_preserves_existing_jobs(tmp_path):
     assert 'arch.mos_aux_loss_free=true' in trains[2]['config']['command']
     assert all(not j['held'] for j in additions)
     assert all(r['attempt']==0 for r in store.rows())
+    # Later LR runs must inherit repaired live evaluation configuration.
+    store.edit('muon.eval',{'server':{'dtype':'bfloat16','cuda_home':'fixture-cuda'},'resources':['gpu:0']})
+    before_lr=store.rows()
+    assert module.extend(tmp_path,release=True,recipe_path=root/'campaigns/xxs-dfm15-20k/muon-learning-rates.json')==4
+    rows={r['id']:r for r in store.rows()}
+    assert all(rows[r['id']]==r for r in before_lr)
+    for name,scale in [('muon_lr100',100),('muon_lr300',300)]:
+        cfg=json.loads(rows[name+'.eval']['config'])
+        assert cfg['server']['cuda_home']=='fixture-cuda'
+        assert f'muon_lr_scale={scale}' in json.loads(rows[name+'.train']['config'])['command']
+        assert not rows[name+'.train']['held']
+    extra=json.loads((tmp_path/'extension-plan.muon-learning-rates.json').read_text())['jobs']
+    assert [j['depends'] for j in extra if j['kind']=='train']==[
+        [{'id':'mos_balanced.eval','policy':'terminal'}],
+        [{'id':'muon_lr100.eval','policy':'terminal'}]]

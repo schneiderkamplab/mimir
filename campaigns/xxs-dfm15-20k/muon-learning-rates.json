@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "after": "mos_balanced",
+  "variants": {
+    "muon_lr100": {"source": "muon", "overrides": ["muon_lr_scale=100"]},
+    "muon_lr300": {"source": "muon", "overrides": ["muon_lr_scale=300"]}
+  }
+}

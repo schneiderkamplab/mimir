@@ -10,13 +10,18 @@ from mimir.training.entry import configuration
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def extend(output, *, release=False):
+def extend(output, *, release=False, recipe_path=None):
     output=Path(output).absolute()
-    recipe=json.loads((ROOT/'campaigns/xxs-dfm15-20k/extensions.json').read_text())
+    recipe_path=Path(recipe_path) if recipe_path else ROOT/'campaigns/xxs-dfm15-20k/extensions.json'
+    recipe=json.loads(recipe_path.read_text())
     plan=json.loads((output/'scheduled-plan.json').read_text())
     receipt=json.loads((output/'preparation.json').read_text())
     store=Store(receipt['database'])
-    existing={r['id'] for r in store.rows()}
+    live={r['id']:r for r in store.rows()}
+    existing=set(live)
+    # Inherit repaired runtime settings, not stale preparation-time snapshots.
+    for job in plan['jobs']:
+        if job['id'] in live:job['config']=json.loads(live[job['id']]['config'])
     additions=[]
     previous=recipe['after']
     for name, specification in recipe['variants'].items():
@@ -58,8 +63,9 @@ def extend(output, *, release=False):
         for job in additions:job['held']=False
     plan['jobs']+=additions
     (output/'scheduled-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
-    (output/'extension-plan.json').write_text(json.dumps({'jobs':additions},indent=2)+'\n')
-    store.backup(output/'queue.extended.backup.sqlite')
+    suffix='' if recipe_path.name=='extensions.json' else '.'+recipe_path.stem
+    (output/f'extension-plan{suffix}.json').write_text(json.dumps({'jobs':additions},indent=2)+'\n')
+    store.backup(output/f'queue.extended{suffix}.backup.sqlite')
     receipt['training_order']+=list(recipe['variants'])
     receipt['jobs']=len(store.rows())
     receipt['held_jobs']=sum(r['held'] for r in store.rows())
@@ -71,5 +77,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
     parser.add_argument('--release',action='store_true',help='Release new jobs after preparation')
+    parser.add_argument('--recipe',type=Path)
     args=parser.parse_args()
-    print(f'Added {extend(args.output,release=args.release)} jobs')
+    print(f'Added {extend(args.output,release=args.release,recipe_path=args.recipe)} jobs')
