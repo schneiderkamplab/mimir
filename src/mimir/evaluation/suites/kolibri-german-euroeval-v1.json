@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "sb10k",
+      "backend": "euroeval",
+      "dataset": "sb10k",
+      "dataset_source": "EuroEval/sb10k-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "sentiment-classification"
+    },
+    {
+      "id": "scala-de",
+      "backend": "euroeval",
+      "dataset": "scala-de",
+      "dataset_source": "EuroEval/scala-de",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "linguistic-acceptability"
+    },
+    {
+      "id": "germeval",
+      "backend": "euroeval",
+      "dataset": "germeval",
+      "dataset_source": "EuroEval/germeval-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "named-entity-recognition"
+    },
+    {
+      "id": "germanquad",
+      "backend": "euroeval",
+      "dataset": "germanquad",
+      "dataset_source": "EuroEval/germanquad-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "reading-comprehension"
+    },
+    {
+      "id": "mlsum-de",
+      "backend": "euroeval",
+      "dataset": "mlsum-de",
+      "dataset_source": "EuroEval/mlsum-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "summarization"
+    },
+    {
+      "id": "mmlu-de",
+      "backend": "euroeval",
+      "dataset": "mmlu-de",
+      "dataset_source": "EuroEval/mmlu-de-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "knowledge"
+    },
+    {
+      "id": "hellaswag-de",
+      "backend": "euroeval",
+      "dataset": "hellaswag-de",
+      "dataset_source": "EuroEval/hellaswag-de-mini",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "common-sense-reasoning"
+    },
+    {
+      "id": "multi-ifeval-de",
+      "backend": "euroeval",
+      "dataset": "multi-ifeval-de",
+      "dataset_source": "EuroEval/multi-ifeval-de",
+      "version": "17.7.0",
+      "few_shot": false,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "instruction-following"
+    },
+    {
+      "id": "valeu-de",
+      "backend": "euroeval",
+      "dataset": "valeu-de",
+      "dataset_source": "EuroEval/european-values-de",
+      "version": "17.7.0",
+      "few_shot": false,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "european-values"
+    },
+    {
+      "id": "zebra-puzzles-easy-de",
+      "backend": "euroeval",
+      "dataset": "zebra-puzzles-easy-de",
+      "dataset_source": "EuroEval/zebra-puzzles-easy-de",
+      "version": "17.7.0",
+      "few_shot": true,
+      "split": "test",
+      "passes": 1,
+      "language": "de",
+      "task_family": "logical-reasoning"
+    }
+  ],
+  "qualification": "New German comparison suite: pinned EuroEval 17.7.0 official task defaults, one test pass. Not a recovered historical protocol."
+}

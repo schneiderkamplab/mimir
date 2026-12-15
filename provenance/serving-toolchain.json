@@ -1,0 +1,20 @@
+{
+  "purpose": "Isolated matching CUDA compiler and headers for FlashInfer JIT on B200",
+  "packages": [
+    "nvidia-cuda-nvcc==13.2.86",
+    "nvidia-cuda-crt==13.2.86",
+    "nvidia-nvvm==13.2.86",
+    "nvidia-cuda-runtime==13.2.75",
+    "nvidia-cuda-cccl==13.2.75",
+    "nvidia-curand==10.4.0.35",
+    "nvidia-cublas==13.1.0.3",
+    "nvidia-cuda-nvrtc==13.2.86"
+  ],
+  "installation": "uv pip install --python PYTHON --target TARGET <packages>",
+  "cuda_home_relative_to_target": "nvidia/cu13",
+  "validation": "nvcc -std=c++17 -arch=sm_100 -cubin with cuda_runtime.h and cuda/std/type_traits",
+  "post_install_symlinks": {
+    "lib64": "lib",
+    "lib/libcudart.so": "libcudart.so.13"
+  }
+}

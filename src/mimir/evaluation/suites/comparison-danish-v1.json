@@ -6,9 +6,7 @@
       "id": "angry_tweets",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.angry_tweets:angry_tweets",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 1047,
       "sample_ids": [
@@ -1072,9 +1070,7 @@
       "id": "daisy",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.daisy:daisy",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 592,
       "sample_ids": [
@@ -1683,9 +1679,7 @@
       "id": "dala",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.dala:dala",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 2048,
       "sample_ids": [
@@ -3750,9 +3744,7 @@
       "id": "gec_dala",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.gec_dala:gec_dala",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 1024,
       "sample_ids": [
@@ -4793,9 +4785,7 @@
       "id": "ifeval_da",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.ifeval_da:ifeval_da",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 541,
       "sample_ids": [
@@ -5354,9 +5344,7 @@
       "id": "multi_wiki_qa",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.multi_wiki_qa:multi_wiki_qa",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 2048,
       "sample_ids": [
@@ -7421,9 +7409,7 @@
       "id": "piqa",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.piqa:piqa",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 108,
       "sample_ids": [
@@ -7548,9 +7534,7 @@
       "id": "wmt24pp",
       "backend": "inspect",
       "task": "mimir.evaluation.tasks.wmt24pp:wmt24pp_en_da",
-      "task_args": {
-        "max_gen_toks": null
-      },
+      "task_args": {},
       "passes": 1,
       "samples": 960,
       "sample_ids": [

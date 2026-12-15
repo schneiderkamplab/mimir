@@ -6,7 +6,7 @@ from mimir.evaluation.metrics import classification_metrics,pass_at_k
 
 def test_direct_inspect_records_raw_generations_and_passes(tmp_path):
     suite=tmp_path/'suite.json'
-    suite.write_text(json.dumps({'schema':1,'tasks':[{'id':'smoke','backend':'inspect','provider':'mockllm','task':'mimir.evaluation.tasks.smoke:smoke','samples':1,'passes':2,'generation':{'temperature':0,'max_tokens':16}}]}))
+    suite.write_text(json.dumps({'schema':1,'tasks':[{'id':'smoke','backend':'inspect','provider':'mockllm','task':'mimir.evaluation.tasks.smoke:smoke','samples':1,'passes':2,'sample_ids':['a'],'shuffle_seed':4242,'generation':{'temperature':0,'max_tokens':16}}]}))
     evaluate(suite,'model',tmp_path/'results')
     rows=[json.loads(s) for s in (tmp_path/'results/smoke.samples.jsonl').read_text().splitlines()]
     assert len(rows)==2 and {r['pass'] for r in rows}=={1,2}
@@ -43,3 +43,47 @@ def test_classification_is_aggregated_per_pass(tmp_path):
     record=complete_task_set([path],{'classes':{'samples':2,'passes':2}},classification_tasks=['classes'])
     assert abs(record['metrics']['classes/macro_f1']-1/3)<1e-8
     assert len(record['pass_metrics']['classes'])==2
+
+
+def test_danish_direct_tasks_do_not_receive_legacy_wrapper_arguments():
+    import importlib
+    import inspect
+    root=Path(__file__).resolve().parents[1]/'src/mimir/evaluation/suites'
+    suite=json.loads((root/'comparison-danish-v1.json').read_text())
+    for item in suite['tasks']:
+        module,name=item['task'].split(':')
+        factory=getattr(importlib.import_module(module),name)
+        inspect.signature(factory).bind(**item.get('task_args',{}))
+        assert item.get('task_args',{}).get('max_gen_toks',1) is not None
+
+
+def test_local_openai_client_uses_chat_completions(tmp_path,monkeypatch):
+    import inspect_ai
+    calls=[]
+    def capture(*args,**kwargs):
+        calls.append(kwargs)
+        return []
+    monkeypatch.setattr(inspect_ai,'eval',capture)
+    suite=tmp_path/'suite.json'
+    suite.write_text(json.dumps({'schema':1,'tasks':[{'id':'transport','backend':'inspect','task':'mimir.evaluation.tasks.smoke:smoke'}]}))
+    evaluate(suite,'local-model',tmp_path/'results')
+    assert calls[0]['model_args']=={'responses_api':False}
+    data=json.loads(suite.read_text())
+    data['tasks'][0]['generation']={'model_args':{'responses_api':False}}
+    suite.write_text(json.dumps(data))
+    evaluate(suite,'local-model',tmp_path/'explicit-results')
+    assert calls[1]['model_args']=={'responses_api':False}
+
+
+def test_euroeval_subprocess_is_cpu_only(tmp_path,monkeypatch):
+    import subprocess
+    suite=tmp_path/'suite.json'
+    suite.write_text(json.dumps({'schema':1,'tasks':[{'id':'remote','backend':'euroeval'}]}))
+    output=tmp_path/'output';output.mkdir()
+    def run(argv,**kwargs):
+        assert argv[:3]==['isolated-python','-m','mimir.evaluation.clients']
+        assert kwargs['env']['CUDA_VISIBLE_DEVICES']==''
+        assert kwargs['check'] is True
+        (output/'receipt.json').write_text('{"tasks": []}')
+    monkeypatch.setattr(subprocess,'run',run)
+    assert evaluate(suite,'model',output,controls={'euroeval_python':'isolated-python'})=={'tasks':[]}

@@ -1,0 +1,6 @@
+{
+  "source": "HRM-Text/dfm-evals/dfm_evals/tasks/piqa/piqa-dan.json",
+  "sha256": "c582002fbc0dc00b5770b7f5151a3c0898dac6352f05d5da59f31fab85d79996",
+  "records": 108,
+  "storage": "runtime dataset supplied through task_args.dataset_path; not redistributed"
+}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-22",
+  "checks": {
+    "default": {
+      "status": "passed",
+      "receipt_sha256": "944f892ac77eaeaf3e07d9b50ea3769df2e9a66296f222f48a8ae51bf01d1ac2",
+      "completion_tokens": 8,
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "compiled": true
+    },
+    "engram": {
+      "status": "passed",
+      "receipt_sha256": "1e5db268fa1a647610eca2149c8e44f727354a91025324c9a101eeee7cc7005c",
+      "completion_tokens": 8,
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "compiled": true
+    },
+    "moe": {
+      "status": "passed",
+      "receipt_sha256": "297723332d4539e8b85cbf33e170e073ee5f9e7327f0c39ed80e2704b5e78a3e",
+      "completion_tokens": 8,
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "compiled": true
+    },
+    "mos": {
+      "status": "passed",
+      "receipt_sha256": "4e1610b1a39eb4435a08c9496f119d3b8b97fe8cdff29e0b5d967a9f534e84bd",
+      "completion_tokens": 8,
+      "dtype": "bfloat16",
+      "tensor_parallel_size": 1,
+      "compiled": true
+    }
+  },
+  "inspect_smoke": {
+    "variant": "engram",
+    "task": "boolq_5shot",
+    "sample_id": 2881,
+    "samples": 1,
+    "passes": 1,
+    "status": "passed",
+    "benchmark_result": false
+  },
+  "cpu_tests": {
+    "passed": 29,
+    "command": "CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=2 python -m pytest -q tests/test_server_pool.py tests/test_vllm_contracts.py tests/test_evaluation.py tests/test_scheduler.py tests/test_idle_scheduler.py"
+  },
+  "queue_repair": {
+    "updated_evaluations": 231,
+    "retried_startup_failures": 165,
+    "released_temporary_holds": 66,
+    "restored_blocked_merges": 10,
+    "verified_running_workers": 8,
+    "remaining_holds": 0
+  },
+  "limitations": [
+    "Smoke tests do not establish numerical parity or full benchmark completion.",
+    "Balanced MoS training remains pending."
+  ],
+  "client_smoke": {
+    "status": "passed",
+    "samples_per_task": 1,
+    "tasks": [
+      "mmlu_5shot_chunk0_nothink",
+      "daisy",
+      "dala",
+      "ifeval_da",
+      "piqa"
+    ]
+  },
+  "client_queue_repair": {
+    "updated": 216,
+    "retried": 5,
+    "released_temporary_holds": 211
+  }
+}
