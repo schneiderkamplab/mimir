@@ -36,7 +36,13 @@ def test_compact_across_block_and_extension(tmp_path, monkeypatch):
         for i in range(0, 16, 4)
     ]
     (tmp_path / "token-blocks.json").write_text(
-        json.dumps({"block_size_in_original_tokens": 4, "digests": hashes})
+        json.dumps(
+            {
+                "original_tokens": 16,
+                "block_size_in_original_tokens": 4,
+                "digests": hashes,
+            }
+        )
     )
     path = tmp_path / "tokens.npy"
 
@@ -47,6 +53,14 @@ def test_compact_across_block_and_extension(tmp_path, monkeypatch):
 
     run()
     np.testing.assert_array_equal(np.load(path), tokens[keep])
+    recipe = {"stored_tokens": int(keep.sum()), "arrays": {}}
+    builder.verify_sample(tmp_path, recipe, 2)
+    damaged = np.load(path, "r+")
+    damaged[1] += 1
+    damaged.flush()
+    with pytest.raises(ValueError, match="Token mismatch"):
+        builder.verify_sample(tmp_path, recipe, 2)
+    del damaged
     tokens[7] += 1
     with pytest.raises(ValueError, match="Token mismatch"):
         run()

@@ -331,6 +331,43 @@ def validate(stage, recipe):
     return summary
 
 
+def verify_indices(sample, recipe):
+    for name, sha in recipe["arrays"].items():
+        if digest(sample / name) != sha:
+            raise ValueError(f"Epoch array mismatch {name}")
+    print("Verified", len(recipe["arrays"]), "epoch arrays", flush=True)
+
+
+def verify_sample(sample, recipe, workers):
+    verify_indices(sample, recipe)
+    tokens = np.load(sample / "tokens.npy", "r")
+    if tokens.shape != (recipe["stored_tokens"],) or tokens.dtype != np.dtype("<i4"):
+        raise ValueError("Unexpected token layout")
+    proof = load(R / "token-blocks.json")
+    cuts = np.load(R / "removal-intervals.npy").astype("i8")
+    left, right = cuts.T.copy()
+    n, step = proof["original_tokens"], proof["block_size_in_original_tokens"]
+    boundaries = np.arange(0, n + step, step, dtype="i8").clip(max=n)
+    idx = right.searchsorted(boundaries, "right")
+    offsets = boundaries - np.r_[0, (right - left).cumsum()][idx]
+    offsets -= np.maximum(0, boundaries - np.r_[left, n][idx])
+    if len(offsets) != len(proof["digests"]) + 1 or offsets[-1] != len(tokens):
+        raise ValueError("Invalid token proof")
+
+    def check(i):
+        if (
+            hashlib.sha256(tokens[offsets[i] : offsets[i + 1]]).hexdigest()
+            != proof["digests"][i]
+        ):
+            raise ValueError(f"Token mismatch at block {i}")
+
+    with ThreadPoolExecutor(min(workers, 16)) as pool:
+        for i, _ in enumerate(pool.map(check, range(len(offsets) - 1)), 1):
+            if i % 1000 == 0:
+                print("Verified blocks", i, flush=True)
+    print("Verified", len(proof["digests"]), "token blocks", flush=True)
+
+
 def build(args, recipe):
     work = args.work.resolve()
     out = work / "sampled"
@@ -368,9 +405,7 @@ def build(args, recipe):
         conditioning(pool, a, tail)
     for report in recipe["epochs"]:
         epoch(base, stage, added, report, min(24, args.workers))
-    for name, sha in recipe["arrays"].items():
-        if digest(stage / name) != sha:
-            raise ValueError(f"Epoch array mismatch {name}")
+    verify_indices(stage, recipe)
     compact(a, np.memmap(tail, "<i4", "r"), stage / "tokens.npy", recipe, args.workers)
     summary = validate(stage, recipe)
     shutil.copyfile(V / "code/native-template.jinja", stage / "chat_template.jinja")
@@ -402,7 +437,9 @@ def main():
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["inventory", "build"])
+    parser.add_argument(
+        "action", choices=["inventory", "build", "verify", "check-indices"]
+    )
     parser.add_argument(
         "--output",
         type=Path,
@@ -425,13 +462,22 @@ def main():
         help="Optional local root containing <addition name>/<HF path>",
     )
     parser.add_argument("--workers", type=int, default=32)
+    parser.add_argument("--sampled", type=Path, help="Override verification input")
     args = parser.parse_args()
+    if args.sampled and args.action not in ("verify", "check-indices"):
+        parser.error("--sampled is only for verification")
     if args.workers < 1:
         parser.error("workers must be positive")
     recipe = checked_recipe()
     if args.action == "inventory":
         inventory(recipe, args.output)
         return
+    if args.action == "verify":
+        return verify_sample(
+            args.sampled or args.work / "sampled", recipe, args.workers
+        )
+    if args.action == "check-indices":
+        return verify_indices(args.sampled or args.work / "sampled", recipe)
     from build_mtc_v1 import ensure_env
 
     python = ensure_env()

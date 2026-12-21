@@ -57,3 +57,12 @@ passes. The files under `decontaminated/` freeze the following information.
   arrays. A mismatch prevents promotion from `sampled.partial/` to `sampled/`.
   The output uses portable Mimir metadata. Audit logs and decoded examples
   from the original build are outside the reconstruction target.
+
+For an existing build, verify the 16 index arrays with the first command.
+The second command also streams all retained token blocks without writing
+another copy. Both accept `--sampled PATH` to check a different directory.
+
+```sh
+python tools/build_mtc_v18_decontaminated.py check-indices
+python tools/build_mtc_v18_decontaminated.py verify --workers 16
+```
