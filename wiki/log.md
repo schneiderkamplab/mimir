@@ -1,5 +1,7 @@
 # Update log
 
+- 2026-12-21 Added the [MTC v1.8 variant runbook](pages/mtc-v18-variants.md) and verified both historical samples’ epoch arrays.
+
 - 2026-12-15: Verified the [cross-state serving patches](pages/cross-state-serving.md)
   against both pinned fork revisions and updated the bootstrap checksums.
   The CPU run with freshly patched sources passed 377 tests and 28 subtests.

@@ -155,7 +155,7 @@ def batches(entry, local):
             yield name, rows
 
 
-def additions(pool, recipe, local, offset, stream):
+def additions(pool, recipe, local, offset, stream, *, source_indices=None):
     pieces = []
     for entry in recipe["additions"]:
         lengths = []
@@ -167,6 +167,10 @@ def additions(pool, recipe, local, offset, stream):
         if len(n) != entry["rows"] or n.sum() != entry["tokens"]:
             raise ValueError(entry["name"])
         s = offset + n.cumsum() - n
+        if source_indices is not None:
+            source_indices[entry["name"]] = np.column_stack(
+                (s - offset, i, s + i - offset, r)
+            )
         pieces.append(np.column_stack((s, i, s + i, r))[(n <= 4097) & (r > 0)])
         offset += int(n.sum())
         print(entry["name"], len(n), flush=True)

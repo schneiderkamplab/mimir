@@ -66,3 +66,44 @@ another copy. Both accept `--sampled PATH` to check a different directory.
 python tools/build_mtc_v18_decontaminated.py check-indices
 python tools/build_mtc_v18_decontaminated.py verify --workers 16
 ```
+
+## DFM15-daen
+
+This is the historical Danish/English sample. It uses the original direct
+MTC v1.8 sources **including agreement data**. Supply the same Lex.dk and
+DBC inputs as for the direct build and keep the result under their access
+conditions. The decontaminated cache omits required rows.
+
+```sh
+python tools/build_mtc_v18_daen.py inventory
+python tools/build_mtc_v18_daen.py build --agreement-root /path/to/agreements --workers 32
+```
+
+The builder invokes the direct MTC v1.8 chain as needed, reconstructs the
+training additions and both conditioning passes, then applies the frozen
+row decisions to the original source shards. It reconstructs the exact
+65,536-entry vocabulary from the resolved Gemma tokenizer and retained
+token IDs. Prompts and responses are decoded and re-encoded separately.
+All five NPY files per source must match their historical hashes. The
+sampler uses seed 0, the original caps, repeated draws, context limit of
+4,097 and permutation cursors carried across epochs.
+
+The default workspace is `builds/MTCv1.8-daen`. Allow several TB for the
+direct caches and about 1.3 TB more for the source pool and final sample.
+Only `sampled/` is the final dataset. Re-running after interruption reuses
+verified source shards. Use `--work DIR` to override the variant workspace.
+The direct MTC caches stay in their standard locations.
+
+With an existing DA/EN source pool, pass `--pool /path/to/tokenized`.
+For a full build this also needs the resolved MTC tokenizer directory
+via `--tokenizer` if the direct cache is absent. To replay all three epochs
+and check their 12 array hashes using only the source lengths, run
+
+```sh
+python tools/build_mtc_v18_daen.py check-indices --pool /path/to/tokenized
+```
+
+| MTC v1.8 variant | Draws over three epochs | Sampled tokens |
+| --- | ---: | ---: |
+| DFM15-daen | 687,841,716 | 298,658,095,777 |
+| DFM15-decontaminated | 1,215,972,915 | 401,403,771,435 |

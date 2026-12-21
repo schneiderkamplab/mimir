@@ -1,0 +1,8 @@
+{
+  "expected.json": "680e66c17b2b9aa746da68e44c7a1cb48d53f5bcfc9c1138c66b9115960e5e59",
+  "key-order.json": "2f6d7a5197e443ff48c1e74ee6b0912e441d5ae088951532cbda27497e0ba46d",
+  "prefix.yaml": "dfb12ea5117dce749f3820928f6c20d057c0fde9621ef1d4caddc6ffd93c2020",
+  "selection.gz": "a08d4f458336e29a36392beb1da5f4f6da66eac5bfdc5d0f4f822c79759465cb",
+  "sources.json.gz": "5605866a73654a48fcedd0f896d1652d0b5acd33a92cc04b43264a56ef2ad44b",
+  "vocab.npy": "5f654f83db37e524acb7cbc1796d1533bc71e958c6aa55204f6b7c6c227db4bf"
+}
