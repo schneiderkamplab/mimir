@@ -1,0 +1,51 @@
+{
+  "expected": {
+    "epoch_0/inst_start.npy": "dd69f3770294bd84e73dcead59b5ba42f4091d62b92d4974180d519577f0a3ba",
+    "epoch_0/inventory.csv": "2a9e3ea125742ddc5a1b311036dac3c6a277772410dc4af92391f82c29bfa86b",
+    "epoch_0/review.json": "a1083e9750c67a66206f64a568cf50c9b6848c04ca6f43019b706ad042a0895d",
+    "epoch_0/resp_start.npy": "813973df435385705af5dcc7fd50ba0df0a36a55ebc69caa3b5390cb04c1c9dd",
+    "epoch_0/inst_len.npy": "4731b1a20ae6cb850e9ee062970e881c080e7ebdd372f52e822a03ce802855f7",
+    "epoch_0/insertions.npy": "890cd1f82dad6d5018b55a45e97eb215bb84af96393eb8a5fea9cc773459a789",
+    "epoch_0/resp_len.npy": "15e14b6809cd70615af5444a8d53e297024fc22cfac9d8c846288d91a73e0cb2",
+    "epoch_0/category_id.npy": "e43c8e630af3ca413868d101b4b729668dbe7b1a72cddf14faa369b5960ea667",
+    "epoch_2/resp_start.npy": "541c5e6386304427a60c30b217dd1dcc640604410e62c47eddd85e3bfaef5845",
+    "epoch_2/review.json": "d4b0afe9c86ccf23e4c59b17d56a7b12e73b0db5ae01b17e55c025e5efacaf26",
+    "epoch_2/inst_len.npy": "79cfe54f98dd594372166187bcabf7472a43e79dce78373a2a15866e0c9278d0",
+    "epoch_2/resp_len.npy": "1dbb6f07ec2288296c34fa206a15ac8523694c690e3c1af12bf046580fa02297",
+    "epoch_2/inst_start.npy": "863996b872efc4b72b5b7e52feb150a32565ff77c0bfc34416a5b6f22edaf76d",
+    "epoch_2/inventory.csv": "0bd40ef28b51b48f88547bd7472d071ff330dd08ca799ba0e69b650234d939ab",
+    "epoch_2/insertions.npy": "1e142846d208bf873a84d89b7389bc3b1baed016876ab674329c170411f0d0fd",
+    "epoch_1/inst_start.npy": "61dc8b6b4d8a38a90174e0b7596b158fb2c233f6302481f28434e465bf98c6c3",
+    "epoch_1/insertions.npy": "9257d63e7777c26271973d4606312458a0b98dbdaa05466de7bdb6473bb29418",
+    "epoch_1/resp_start.npy": "865798e7c23baac1946646b8e8f6dde789985d92334ba09872b9f90c98c7025a",
+    "epoch_1/inventory.csv": "b24dd0b527c939d8283404e926b8197a40bc72d6ecbb3aab2eb579061576e8c4",
+    "epoch_1/inst_len.npy": "0b29ba2e6a8a1cf49136dd59f62985e4e188ded0865c17afece343d88d5d5c44",
+    "epoch_1/review.json": "3e53987f8a6d122f9d24d5d7eb98e06b5dfe781a82ffd05847f9066d8129943c",
+    "epoch_1/resp_len.npy": "097c96454691bf960b2667021ef5f4873673cd5da91d8fd0f3a51939c290db0b"
+  },
+  "inputs": {
+    "validated.json": "e4b4790558c98324031cf0cfeec3bf3e23e8cd930b8b36f42cb8b3d00b577b68",
+    "tokens.parts.json": "2b9c0f9e277523030e826bd1367f370fc79c77cc4e3df15db6e0d89bde079776",
+    "tokens.suffix.npy": "a265d3ff7ff93696554ffb99739a1ad8f294c6ecddbd3a22c7a67b989c517444",
+    "chat_template.jinja": "dd2ee955c6d6808406a058518ca50c922a184f46ffbe8eaa508bf68d9f012958",
+    "token-blocks.json": "ba982416ffaf34e02e3098c79d37e495ed7786c5dba1e2a645a8c13989c556d1",
+    "removal-intervals.npy": "66c75996b84d731590163072764e310d9f46aad5a3c49a7708c365117dea448e",
+    "tokenizer.json": "12bac982b793c44b03d52a250a9f0d0b666813da566b910c24a6da0695fd11e6"
+  },
+  "variant": "DFM16-European",
+  "parent": "DFM16",
+  "masks": [
+    {
+      "rows": 366514649,
+      "sha256": "fa559740c9c3d72449b818a347d4353b81e4e2460a91436eca69e586563cd029"
+    },
+    {
+      "rows": 366516637,
+      "sha256": "34595bc37408da7dcd1967448eefd4a097c286a3cb48068d34567704a714effd"
+    },
+    {
+      "rows": 366515505,
+      "sha256": "3b2904f764eb1be1b52baa8bf361901172f8426a7c6062b0b6a4b6eec9021410"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "stories": {
+    "repo_id": "schneiderkamplab/dfm16-simplestories-da-en-r1",
+    "revision": "9db65048551a880176ba46cc0eccb6235618067e",
+    "files": {
+      "README.md": "80b3c7d4cccd8b21e877b8b5499b0863c653541db34d6048947fd4a79da81feb",
+      "data/train-da.parquet": "aaa5dd98d664049a3b3323a8332d4841d98cac1f2753de890d11b0508653b2f6",
+      "data/train-en.parquet": "baefe9f6fd62caf62ff45a502f3ca9168ffdc2e136d33b61f8578ac02d012d0f",
+      "metadata/upstream.md": "353d76519cce9881d95c64822e5afe647611596660bb850acfa5612324ed241e",
+      "metadata/render.json": "d36850720f9040849d5d2e3ee45ae84ef8c067f9c5b02754bd8fbf4ac1df20f3",
+      "metadata/tokens.npy": "22f0e0efc9b8209c1f619a17a451b463e3365c3b0636c17c4962adb72941b152",
+      "metadata/origin.json": "d13be0ffe83b4621fd7a6a0606fe609f819cc34cee730702453e450774b9de50",
+      "metadata/selection.jsonl": "38daa85707139368432b4c5601507f79466f43908fdcdf24336f093846d2f092",
+      "metadata/LICENSE-SimpleStories.txt": "08cf30c68dc8cd23ee9865620c5b907237a0095b9a18a6871ae0fd08abaa51c4"
+    },
+    "private": false
+  },
+  "expected": {
+    "edited-1.npy": "84d552cf25257ad003829dba44ce720287d158ba7a5c53d33a1b244bfd56335a",
+    "epoch_0/resp_start.npy": "a57d3a07b9f44794eb216e969749c991c196302ac881ce73cd65baffadedf030",
+    "epoch_0/inst_len.npy": "ef88a48929bd25d7aed802127976fbf819435b1cda47f6dbd3e95f9042d62cbd",
+    "epoch_0/review.json": "465105f1c4589a926f9a3930cd5d5445e90094e64cd4c949d34680ce0fe02a97",
+    "epoch_0/inst_start.npy": "4fbd94478afeb005e5009a4058d89ec20302965c9627b8ac8bcd2676fb09fbb3",
+    "epoch_0/inventory.csv": "3cdee691427a79832c26deb037554083fd6b06f768ecc31db647a3dfb1f73177",
+    "epoch_0/resp_len.npy": "c07533cf1abe9ecf3d09c3a02e5ed27adfb12a9f3742ea9b0c7c17dd904203e3",
+    "epoch_0/category_id.npy": "7307e6a4c8dc448870613dc662acd64999110320d6e97bef8fa68ccbb3877bb2",
+    "epoch_0/insertions.npy": "5fbecc68d54d91805057dabb4f6b3fbb673a361b92105081ff636cedfb405b04",
+    "edited-2.npy": "2322a069fca6f851b288f0c411c7550e0ad9b47ce0079164def6336fecaee357",
+    "edited-0.npy": "5bf9e4a11071c1ead0341066181c5eaa1d1661cd368356b5ab6432860ba2cf39",
+    "epoch_1/inst_start.npy": "53900395fe7b677bd1dd2a85da0d6595474e81549522f3ff80f36b128d6cc86b",
+    "epoch_1/inventory.csv": "31183d4521846dc8acee6359dc69c74e311bad73d7b3f546ac65bbc53aea756e",
+    "epoch_1/review.json": "6a161a05b7cadc9209b7026f3384dc561f44fa08d025a66b33f3febd0b3f4834",
+    "epoch_1/resp_len.npy": "74e6b146559afd0c080b14cfbc995de0a615366ff093c0d1661c10ce595ac2fc",
+    "epoch_1/resp_start.npy": "7888cd7281ed2afd3724a3188ec846667a3aa32160dcb2fe433d0e50b8a94142",
+    "epoch_1/insertions.npy": "e757c11cf181f3ad94623e5ceefc3e97c9f17cb3182f7f6998fd6b68c0f43bb6",
+    "epoch_1/inst_len.npy": "44f1059324d846155e435c2a90280b9f356b1c430348795a27092811b5b7dc63",
+    "epoch_2/inventory.csv": "81fbda9d7c88b73ea6531f1e8d3fb1aa2c9588360d43391f250324db7368adc2",
+    "epoch_2/resp_start.npy": "222de125cae53ee8d49a632866f7547452a175b1fdc24eba15685adfc52c77fb",
+    "epoch_2/review.json": "d452f40fab84cf54d6090d04e0f1c33569d6be971421c76691a43191d9377834",
+    "epoch_2/inst_start.npy": "b4cd8d58ba290b25362bb2044bb0515142da33220f8a78eff5c199154afba001",
+    "epoch_2/inst_len.npy": "940bd406b443b9c5e1b8ae85f662ec04a17a93a3c0e13b75a067f269b306b9e4",
+    "epoch_2/insertions.npy": "5179a21248c6c069eb25899cc780f65fec101ab3dc266641b0aef8f992ddc5c4",
+    "epoch_2/resp_len.npy": "a42a9cbc5afd438353fab1e4b7d27a635be7f1eb4ac2fc0141f1ad661b792380"
+  },
+  "selection": {
+    "repo_id": "schneiderkamplab/dfm16-silo-dolci-audit-selections-r1",
+    "revision": "ff26e23d73b0139a9e6b998db43b02f78b7fd1c6",
+    "files": {
+      "sources.json": "f5aa3f7e9e91b0174125b0aa56ac46d1b53bff8826b302cff96c7fa058bc854e",
+      "README.md": "10bbb777b8b9988c50838a161249377de8be7505de522e755789a047d968711e",
+      "data/dfm16-hafsteinn-dolci-instruct-is-muse-r1.parquet": "dc243dbecf5b666ade48cf44321e79217f869e23fb5e3ba768e1af8b6a6250d1",
+      "data/dfm16-lumiopen-silo-finnish-direct-r1.parquet": "b422a5ceb8eaf9df29a64d313096189c1c7183c77d649f2981062c739a3eae83",
+      "data/dfm16-lumiopen-silo-finnish-thinking-r1.parquet": "6e5aa89106a117496a0cd7cafd8734f7ba5d37fe326bb6928ecbe724ed042ee4"
+    }
+  },
+  "curriculum": {
+    "repo_id": "schneiderkamplab/dfm16-executable-curriculum-source-r1",
+    "revision": "7399e74e343b4efa6dd2310a5e2787e47b1104f0",
+    "files": {
+      "README.md": "0513e5f36a33d62f9be7cdb32d5902c5e2a4220a8757e158d3f60a1dfcb551fe",
+      "data/train.parquet": "e40ce9e3b573122ad06886422d7ceb3c05ee6fcb862774f70949fc3ba6247d16"
+    }
+  },
+  "edits": {
+    "repo_id": "schneiderkamplab/dfm16-reviewed-edits-r1",
+    "revision": "0b89c567c58877783d4073e701ab6117fe74a178",
+    "files": {
+      "README.md": "b9ad5eb6b8cd00d53140dceb2cd038f56a114140dabd79f882735ebef0a1fa1e",
+      "additions.json": "38368e35df1dbb29367cf36856377b098df42cf8a421b93b0d91db3ba2aaafca",
+      "edits/insertions.i4.zst": "01e6661e4ab51eb5889d4ba8aa18a878a0c26ae13587a4dad4408a23138a4372",
+      "edits/filter-1.npz": "635c4dc140114db5cfa0f590352cc05df82d70085a78b2702b780f832527cd4a",
+      "edits/source-offsets.i8.zst": "80db2748102b510e4b7a7d1fb2afdd38ed9aca6acdad37a39c627e7048f302a5",
+      "edits/patch-2.npz": "b180a18a2ee45b2f956792af3876e5ea85d900cbaefc49f1c7bbeb92854b72a6",
+      "edits/span-starts.u4.zst": "f94ae4c9bec523ce2ff37694137c3fbd804aeda4a39b5b6935a75a101552e63d",
+      "edits/filter-2.npz": "c087b9b3437c246c658c126e35ba5bf70d066f85331ebd38d46fd737a9e06057",
+      "edits/patch-0.npz": "0351346cb67fb2cd5800e54efebc4f7cc5ad8bad1416fd0e6728f09d3bb829a2",
+      "edits/filter-0.npz": "ff72e9d6a9903edb9ef227bb9a2a594847b607057b4a8fcb8531d0591c03ee1d",
+      "edits/span-lengths.u4.zst": "edde16731940520a59c3b535f80522ce4135d00669549c523e1aad8757e380a3",
+      "edits/patch-1.npz": "db4a22a01b5471352d7d8ef0c6fbe6133e6084bfa3f0b1fd3e442fd9889a326d"
+    }
+  }
+}

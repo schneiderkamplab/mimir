@@ -1,0 +1,41 @@
+[
+  {
+    "microbatches": 1154299,
+    "updates": 577150,
+    "rows": 366514649,
+    "autoregressive_tokens": 150409095792,
+    "tail_microbatches": 1,
+    "last_start": 366514386,
+    "loader": {
+      "epoch": 0,
+      "checked": 99560,
+      "edited": 99458
+    }
+  },
+  {
+    "microbatches": 1154287,
+    "updates": 577144,
+    "rows": 366516637,
+    "autoregressive_tokens": 150408491707,
+    "tail_microbatches": 1,
+    "last_start": 366516475,
+    "loader": {
+      "epoch": 1,
+      "checked": 99560,
+      "edited": 99458
+    }
+  },
+  {
+    "microbatches": 1154291,
+    "updates": 577146,
+    "rows": 366515505,
+    "autoregressive_tokens": 150408664987,
+    "tail_microbatches": 1,
+    "last_start": 366515484,
+    "loader": {
+      "epoch": 2,
+      "checked": 99548,
+      "edited": 99458
+    }
+  }
+]

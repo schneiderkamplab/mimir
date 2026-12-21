@@ -4,7 +4,7 @@ title: MTC v1 (Mimir Training Corpus 1.0) rebuild
 description: Self-contained driver that materializes the vendored DFM1-8 rebuild pipeline, acquires pinned HF inputs, rebuilds every generation, and validates the corpus against the V1 contract.
 status: draft
 confidence: high
-last_updated: 2026-12-15
+last_updated: 2026-12-21
 ---
 # MTC v1 (Mimir Training Corpus 1.0) rebuild
 
@@ -808,3 +808,20 @@ retokenization or second TB-scale corpus was needed for these checks.
 All 15,744 retained-token block digests matched the audit proof in a streaming
 comparison over the direct backing and regenerated extension. The 22 focused
 CPU tests for direct v1.5, v1.8, decontamination and owned inputs passed.
+
+## MTC v1.9 / DFM16 and DFM16-European (2026-12-21)
+
+MTC v1.9 supersedes the earlier v1.8 label for DFM16. MTC v1.8 supplies DFM15.
+
+The from-scratch request supersedes the European-only restriction and
+prepared-parent requirement. Follow the [CPU rebuild](../../MTCv1.9/README.md)
+from DFM15-decontaminated through one DFM16 parent to Europe. Eight new
+public HF releases include audit selections and edits. Both targets keep
+5× exposure for the first 5,000 Danish and 5,000 English stories per epoch.
+All three epoch index replays matched for each target. The parent used
+verified DFM15 inputs and public edits and stories. Europe used the split
+parent. Unused duplicates are zero-filled with separate block hashes.
+Cold full retokenization and the complete flat copy remain untested.
+
+The 2026-12-21 CPU renderer supersedes the bundled length table. A cold
+DFM16 index check renders additions once. Git stores only the length checksum.
